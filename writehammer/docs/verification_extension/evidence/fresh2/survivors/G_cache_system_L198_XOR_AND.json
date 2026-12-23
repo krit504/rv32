@@ -1,0 +1,66 @@
+{
+ "id": "G_cache_system_L198_XOR_AND",
+ "site": {
+  "id": "G_cache_system_L198_XOR_AND",
+  "file": "cache_system.sv",
+  "line": 198,
+  "op": "XOR_AND",
+  "old": "assign unused_obs = wg_restr_w ^ (^wg_cr_w) ^ (^wg_fr_w) ^ (^wg_st_w) ^ (^wg_sr_w) ^ (^ic_refill_w) ^ (^ic_lookup_w)",
+  "new": "assign unused_obs = wg_restr_w & (^wg_cr_w) ^ (^wg_fr_w) ^ (^wg_st_w) ^ (^wg_sr_w) ^ (^ic_refill_w) ^ (^ic_lookup_w)"
+ },
+ "experiments": [
+  {
+   "title": "OBSERVE=0 (the only configuration that elaborates the mutated generate branch)",
+   "params": {
+    "CACHES": 1,
+    "LAT": 1
+   },
+   "runs": [
+    {
+     "program": "store_a",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=45 port_fails=0 iccnt_fails=1 halted=1 req=45 bypass_stores=0 wb_before_store=0 backpressure=1 tr=0"
+      ],
+      "arch": [
+       "ARCH reghash=baca96b7 memhash=70ac7825"
+      ],
+      "specfail": [
+       "SPECFAIL dstore cycle=18 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)",
+       "SPECFAIL dstore cycle=19 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)",
+       "SPECFAIL dstore cycle=20 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)"
+      ],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=45 port_fails=0 iccnt_fails=1 halted=1 req=45 bypass_stores=0 wb_before_store=0 backpressure=1 tr=0"
+      ],
+      "arch": [
+       "ARCH reghash=baca96b7 memhash=70ac7825"
+      ],
+      "specfail": [
+       "SPECFAIL dstore cycle=18 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)",
+       "SPECFAIL dstore cycle=19 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)",
+       "SPECFAIL dstore cycle=20 T1 tr_valid=0 but request completion=1 (we=1 re=0 dmiss=0)"
+      ],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 0,
+   "observed": 0,
+   "arch_differs": 0,
+   "summary_differs": 0,
+   "checker_fails": 1,
+   "runs_n": 1
+  }
+ ]
+}

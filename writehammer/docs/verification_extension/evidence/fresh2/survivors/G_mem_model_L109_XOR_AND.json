@@ -1,0 +1,197 @@
+{
+ "id": "G_mem_model_L109_XOR_AND",
+ "site": {
+  "id": "G_mem_model_L109_XOR_AND",
+  "file": "mem_model.sv",
+  "line": 109,
+  "op": "XOR_AND",
+  "old": "lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};",
+  "new": "lfsr <= {lfsr[14:0], lfsr[15] & lfsr[13] ^ lfsr[12] ^ lfsr[10]};"
+ },
+ "experiments": [
+  {
+   "title": "random latency L=5, load/store traffic",
+   "params": {
+    "CACHES": 1,
+    "LAT": 5,
+    "RANDLAT": 1,
+    "MEM_SEED": 7
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_mem.lat_new",
+      "tb_spec.dut.g_dcache.u_mem.lfsr",
+      "tb_spec.dut.g_dcache.u_mem.cnt",
+      "tb_spec.dut.g_dcache.u_mem.i_rdata"
+     ],
+     "first_act_ps": 145000,
+     "outside_module_diffs": 506,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid",
+       "tb_spec.dut.g_dcache.d_ready_unused"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we",
+       "tb_spec.dut.dc_aw_kind"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=75 bypass_stores=0 wb_before_store=0 backpressure=103 tr=75"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=75 bypass_stores=0 wb_before_store=0 backpressure=125 tr=75"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "halt_after_loads",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_mem.lat_new",
+      "tb_spec.dut.g_dcache.u_mem.lfsr",
+      "tb_spec.dut.g_dcache.u_mem.cnt",
+      "tb_spec.dut.g_dcache.u_mem.i_rdata"
+     ],
+     "first_act_ps": 145000,
+     "outside_module_diffs": 478,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid",
+       "tb_spec.dut.g_dcache.d_ready_unused"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dut.dc_aw_kind",
+       "tb_spec.dut.dc_aw_line"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=2 bypass_stores=0 wb_before_store=0 backpressure=0 tr=2"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=2 bypass_stores=0 wb_before_store=0 backpressure=0 tr=2"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 2,
+   "observed": 2,
+   "arch_differs": 0,
+   "summary_differs": 1,
+   "checker_fails": 0,
+   "runs_n": 2
+  },
+  {
+   "title": "random latency L=3, other seed",
+   "params": {
+    "CACHES": 1,
+    "LAT": 3,
+    "RANDLAT": 1,
+    "MEM_SEED": 11
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_mem.lat_new",
+      "tb_spec.dut.g_dcache.u_mem.lfsr",
+      "tb_spec.dut.g_dcache.u_mem.cnt",
+      "tb_spec.dut.g_dcache.u_mem.d_done"
+     ],
+     "first_act_ps": 135000,
+     "outside_module_diffs": 501,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid",
+       "tb_spec.dut.g_dcache.d_ready_unused"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we",
+       "tb_spec.dut.dc_aw_kind"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=75 bypass_stores=0 wb_before_store=0 backpressure=86 tr=75"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=75 bypass_stores=0 wb_before_store=0 backpressure=70 tr=75"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 1,
+   "observed": 1,
+   "arch_differs": 0,
+   "summary_differs": 1,
+   "checker_fails": 0,
+   "runs_n": 1
+  }
+ ]
+}

@@ -12,6 +12,7 @@ import hashlib
 import os
 import shutil
 import subprocess
+import time
 from paths import work_dir
 
 
@@ -36,6 +37,18 @@ def _build(top, srcs, params):
     return exe
 
 
+def run_exe(exe, cwd, attempts=20):
+    """subprocess.run of a freshly built executable. Another thread's fork() can hold a write fd of `exe` for a few microseconds, so exec fails
+    with ETXTBSY (errno 26, "Text file busy"); that is a launch race, not a test result: retry the launch only (never a nonzero exit)."""
+    for i in range(attempts):
+        try:
+            return subprocess.run([exe], cwd=cwd, capture_output=True, text=True)
+        except OSError as e:
+            if e.errno != 26 or i == attempts - 1:
+                raise
+            time.sleep(0.05 * (i + 1))
+
+
 def run_tb(top, srcs, params, cwd):
     exe = _build(top, srcs, params)
-    return subprocess.run([exe], cwd=cwd, capture_output=True, text=True).stdout
+    return run_exe(exe, cwd).stdout

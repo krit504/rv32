@@ -1,0 +1,434 @@
+{
+ "seed": 20261221,
+ "N": 40,
+ "operators": [
+  "ADD_SUB",
+  "SUB_ADD",
+  "SHL_SHR",
+  "SHR_SHL",
+  "LT_LE",
+  "LE_LT",
+  "GT_GE",
+  "XOR_AND",
+  "TERN_SWAP",
+  "CONST_PLUS"
+ ],
+ "eligible_per_module": {
+  "alu.sv": 4,
+  "alu_decoder.sv": 0,
+  "cache_system.sv": 2,
+  "control_unit.sv": 0,
+  "core_only.sv": 0,
+  "d_e_reg.sv": 0,
+  "dcache.sv": 10,
+  "dmem.sv": 0,
+  "e_m_reg.sv": 0,
+  "f_d_reg.sv": 0,
+  "hazard_unit.sv": 3,
+  "icache.sv": 4,
+  "imem.sv": 0,
+  "immediate_generator.sv": 0,
+  "m_w_reg.sv": 0,
+  "main_decoder.sv": 0,
+  "mem_model.sv": 6,
+  "pc.sv": 0,
+  "regfile.sv": 4,
+  "rv32_top_pipelined.sv": 7,
+  "write_guard.sv": 24
+ },
+ "excluded_as_previously_used_per_module": {
+  "alu.sv": 0,
+  "alu_decoder.sv": 5,
+  "cache_system.sv": 0,
+  "control_unit.sv": 0,
+  "core_only.sv": 0,
+  "d_e_reg.sv": 4,
+  "dcache.sv": 21,
+  "dmem.sv": 1,
+  "e_m_reg.sv": 1,
+  "f_d_reg.sv": 2,
+  "hazard_unit.sv": 4,
+  "icache.sv": 9,
+  "imem.sv": 0,
+  "immediate_generator.sv": 0,
+  "m_w_reg.sv": 1,
+  "main_decoder.sv": 8,
+  "mem_model.sv": 8,
+  "pc.sv": 1,
+  "regfile.sv": 1,
+  "rv32_top_pipelined.sv": 3,
+  "write_guard.sv": 0
+ },
+ "selected": [
+  {
+   "id": "G_alu_L23_CONST_PLUS",
+   "file": "alu.sv",
+   "line": 23,
+   "op": "CONST_PLUS",
+   "old": "ALUResult=((SrcA<SrcB) ? 32'd1 : 32'd0);",
+   "new": "ALUResult=((SrcA<SrcB) ? 32'd2 : 32'd0);"
+  },
+  {
+   "id": "G_cache_system_L174_CONST_PLUS",
+   "file": "cache_system.sv",
+   "line": 174,
+   "op": "CONST_PLUS",
+   "old": ".peek_addr(OBSERVE ? {32'd12, 32'd8, 32'd4, 32'd0, peek_word, 2'b00} : '0),",
+   "new": ".peek_addr(OBSERVE ? {32'd13, 32'd8, 32'd4, 32'd0, peek_word, 2'b00} : '0),"
+  },
+  {
+   "id": "G_dcache_L208_ADD_SUB",
+   "file": "dcache.sv",
+   "line": 208,
+   "op": "ADD_SUB",
+   "old": "if (dmiss) cnt_stall <= cnt_stall + 1;",
+   "new": "if (dmiss) cnt_stall <= cnt_stall - 1;"
+  },
+  {
+   "id": "G_hazard_unit_L45_CONST_PLUS",
+   "file": "hazard_unit.sv",
+   "line": 45,
+   "op": "CONST_PLUS",
+   "old": "((Rs2E == RdW) && RegWriteW && (RdW != 5'd0)) ? 2'b01 :",
+   "new": "((Rs2E == RdW) && RegWriteW && (RdW != 5'd1)) ? 2'b01 :"
+  },
+  {
+   "id": "G_icache_L70_TERN_SWAP",
+   "file": "icache.sv",
+   "line": 70,
+   "op": "TERN_SWAP",
+   "old": "imiss     = (state == LOOKUP) ? ~hit : 1'b1;",
+   "new": "imiss     = (state == LOOKUP) ? 1'b1 : ~hit;"
+  },
+  {
+   "id": "G_mem_model_L93_TERN_SWAP",
+   "file": "mem_model.sv",
+   "line": 93,
+   "op": "TERN_SWAP",
+   "old": "assign i_rdata = (i_done) ? line : '0;",
+   "new": "assign i_rdata = (i_done) ? '0 : line;"
+  },
+  {
+   "id": "G_regfile_L26_TERN_SWAP",
+   "file": "regfile.sv",
+   "line": 26,
+   "op": "TERN_SWAP",
+   "old": "RD2=(A2==5'd0) ? 32'b0 : regs[A2];",
+   "new": "RD2=(A2==5'd0) ? regs[A2] : 32'b0;"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L694_ADD_SUB",
+   "file": "rv32_top_pipelined.sv",
+   "line": 694,
+   "op": "ADD_SUB",
+   "old": "assign dbg_dmem[i] = peek_hit[i + 1] ? peek_data[32 * (i + 1) +: 32] : u_mem.mem[i];",
+   "new": "assign dbg_dmem[i] = peek_hit[i - 1] ? peek_data[32 * (i + 1) +: 32] : u_mem.mem[i];"
+  },
+  {
+   "id": "G_write_guard_L150_SUB_ADD",
+   "file": "write_guard.sv",
+   "line": 150,
+   "op": "SUB_ADD",
+   "old": "assign hot_store = hot[sidx[$clog2(NC) > 0 ? $clog2(NC) - 1 : 0:0]];",
+   "new": "assign hot_store = hot[sidx[$clog2(NC) > 0 ? $clog2(NC) + 1 : 0:0]];"
+  },
+  {
+   "id": "G_alu_L26_CONST_PLUS",
+   "file": "alu.sv",
+   "line": 26,
+   "op": "CONST_PLUS",
+   "old": "ALUResult=($signed(SrcA)<$signed(SrcB) ? 32'd1 : 32'd0);",
+   "new": "ALUResult=($signed(SrcA)<$signed(SrcB) ? 32'd2 : 32'd0);"
+  },
+  {
+   "id": "G_cache_system_L198_XOR_AND",
+   "file": "cache_system.sv",
+   "line": 198,
+   "op": "XOR_AND",
+   "old": "assign unused_obs = wg_restr_w ^ (^wg_cr_w) ^ (^wg_fr_w) ^ (^wg_st_w) ^ (^wg_sr_w) ^ (^ic_refill_w) ^ (^ic_lookup_w)",
+   "new": "assign unused_obs = wg_restr_w & (^wg_cr_w) ^ (^wg_fr_w) ^ (^wg_st_w) ^ (^wg_sr_w) ^ (^ic_refill_w) ^ (^ic_lookup_w)"
+  },
+  {
+   "id": "G_dcache_L214_ADD_SUB",
+   "file": "dcache.sv",
+   "line": 214,
+   "op": "ADD_SUB",
+   "old": "else                     cnt_hit <= cnt_hit + 1;",
+   "new": "else                     cnt_hit <= cnt_hit - 1;"
+  },
+  {
+   "id": "G_hazard_unit_L44_CONST_PLUS",
+   "file": "hazard_unit.sv",
+   "line": 44,
+   "op": "CONST_PLUS",
+   "old": "assign ForwardBE = ((Rs2E == RdM) && RegWriteM && (RdM != 5'd0)) ? 2'b10 :",
+   "new": "assign ForwardBE = ((Rs2E == RdM) && RegWriteM && (RdM != 5'd1)) ? 2'b10 :"
+  },
+  {
+   "id": "G_icache_L92_ADD_SUB",
+   "file": "icache.sv",
+   "line": 92,
+   "op": "ADD_SUB",
+   "old": "refill_cnt <= refill_cnt + 1;",
+   "new": "refill_cnt <= refill_cnt - 1;"
+  },
+  {
+   "id": "G_mem_model_L114_TERN_SWAP",
+   "file": "mem_model.sv",
+   "line": 114,
+   "op": "TERN_SWAP",
+   "old": "addr_q <= take_d ? d_addr : i_addr;",
+   "new": "addr_q <= take_d ? i_addr : d_addr;"
+  },
+  {
+   "id": "G_regfile_L25_TERN_SWAP",
+   "file": "regfile.sv",
+   "line": 25,
+   "op": "TERN_SWAP",
+   "old": "RD1=(A1==5'd0) ? 32'b0 : regs[A1];",
+   "new": "RD1=(A1==5'd0) ? regs[A1] : 32'b0;"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L127_ADD_SUB",
+   "file": "rv32_top_pipelined.sv",
+   "line": 127,
+   "op": "ADD_SUB",
+   "old": "lfsr_i <= 16'(INJECT_STALL_SEED * 40503 + 12345);",
+   "new": "lfsr_i <= 16'(INJECT_STALL_SEED * 40503 - 12345);"
+  },
+  {
+   "id": "G_write_guard_L185_LT_LE",
+   "file": "write_guard.sv",
+   "line": 185,
+   "op": "LT_LE",
+   "old": "flag <= (32'(x3[15:0]) < 32'(PLACEBO_RATE));",
+   "new": "flag <= (32'(x3[15:0]) <= 32'(PLACEBO_RATE));"
+  },
+  {
+   "id": "G_alu_L26_TERN_SWAP",
+   "file": "alu.sv",
+   "line": 26,
+   "op": "TERN_SWAP",
+   "old": "ALUResult=($signed(SrcA)<$signed(SrcB) ? 32'd1 : 32'd0);",
+   "new": "ALUResult=($signed(SrcA)<$signed(SrcB) ? 32'd0) : 32'd1;"
+  },
+  {
+   "id": "G_dcache_L294_ADD_SUB",
+   "file": "dcache.sv",
+   "line": 294,
+   "op": "ADD_SUB",
+   "old": "assign pindex = peek_addr[32 * k + OFFSET_BITS +: INDEX_BITS];",
+   "new": "assign pindex = peek_addr[32 * k - OFFSET_BITS +: INDEX_BITS];"
+  },
+  {
+   "id": "G_hazard_unit_L64_TERN_SWAP",
+   "file": "hazard_unit.sv",
+   "line": 64,
+   "op": "TERN_SWAP",
+   "old": "assign stallCond = (FORWARDING != 0) ? lwStall : depStall;",
+   "new": "assign stallCond = (FORWARDING != 0) ? depStall : lwStall;"
+  },
+  {
+   "id": "G_icache_L86_ADD_SUB",
+   "file": "icache.sv",
+   "line": 86,
+   "op": "ADD_SUB",
+   "old": "if (imiss) cnt_stall <= cnt_stall + 1;",
+   "new": "if (imiss) cnt_stall <= cnt_stall - 1;"
+  },
+  {
+   "id": "G_mem_model_L121_SUB_ADD",
+   "file": "mem_model.sv",
+   "line": 121,
+   "op": "SUB_ADD",
+   "old": "if (cnt != '0) cnt <= cnt - 1'b1;",
+   "new": "if (cnt != '0) cnt <= cnt + 1'b1;"
+  },
+  {
+   "id": "G_regfile_L26_CONST_PLUS",
+   "file": "regfile.sv",
+   "line": 26,
+   "op": "CONST_PLUS",
+   "old": "RD2=(A2==5'd0) ? 32'b0 : regs[A2];",
+   "new": "RD2=(A2==5'd1) ? 32'b0 : regs[A2];"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L130_XOR_AND",
+   "file": "rv32_top_pipelined.sv",
+   "line": 130,
+   "op": "XOR_AND",
+   "old": "lfsr_i <= {lfsr_i[14:0], lfsr_i[15] ^ lfsr_i[13] ^ lfsr_i[12] ^ lfsr_i[10]};",
+   "new": "lfsr_i <= {lfsr_i[14:0], lfsr_i[15] & lfsr_i[13] ^ lfsr_i[12] ^ lfsr_i[10]};"
+  },
+  {
+   "id": "G_write_guard_L163_LT_LE",
+   "file": "write_guard.sv",
+   "line": 163,
+   "op": "LT_LE",
+   "old": "else if (MODE == 1 && 32'(cnt_n) < 32'(HALF))             flag <= 1'b0;",
+   "new": "else if (MODE == 1 && 32'(cnt_n) <= 32'(HALF))             flag <= 1'b0;"
+  },
+  {
+   "id": "G_alu_L23_TERN_SWAP",
+   "file": "alu.sv",
+   "line": 23,
+   "op": "TERN_SWAP",
+   "old": "ALUResult=((SrcA<SrcB) ? 32'd1 : 32'd0);",
+   "new": "ALUResult=((SrcA<SrcB) ? 32'd0) : 32'd1;"
+  },
+  {
+   "id": "G_dcache_L227_ADD_SUB",
+   "file": "dcache.sv",
+   "line": 227,
+   "op": "ADD_SUB",
+   "old": "state <= BYP_WB; cnt_wb <= cnt_wb + 1;",
+   "new": "state <= BYP_WB; cnt_wb <= cnt_wb - 1;"
+  },
+  {
+   "id": "G_icache_L85_ADD_SUB",
+   "file": "icache.sv",
+   "line": 85,
+   "op": "ADD_SUB",
+   "old": "if (state == LOOKUP) cnt_lookup <= cnt_lookup + 1;",
+   "new": "if (state == LOOKUP) cnt_lookup <= cnt_lookup - 1;"
+  },
+  {
+   "id": "G_mem_model_L107_TERN_SWAP",
+   "file": "mem_model.sv",
+   "line": 107,
+   "op": "TERN_SWAP",
+   "old": "lfsr <= 16'(SEED == 0 ? 1 : SEED);",
+   "new": "lfsr <= 16'(SEED == 0 ? SEED) : 1;"
+  },
+  {
+   "id": "G_regfile_L25_CONST_PLUS",
+   "file": "regfile.sv",
+   "line": 25,
+   "op": "CONST_PLUS",
+   "old": "RD1=(A1==5'd0) ? 32'b0 : regs[A1];",
+   "new": "RD1=(A1==5'd1) ? 32'b0 : regs[A1];"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L129_XOR_AND",
+   "file": "rv32_top_pipelined.sv",
+   "line": 129,
+   "op": "XOR_AND",
+   "old": "lfsr_f <= {lfsr_f[14:0], lfsr_f[15] ^ lfsr_f[13] ^ lfsr_f[12] ^ lfsr_f[10]};",
+   "new": "lfsr_f <= {lfsr_f[14:0], lfsr_f[15] & lfsr_f[13] ^ lfsr_f[12] ^ lfsr_f[10]};"
+  },
+  {
+   "id": "G_write_guard_L103_SUB_ADD",
+   "file": "write_guard.sv",
+   "line": 103,
+   "op": "SUB_ADD",
+   "old": "else if (wtimer < 32'(WINDOW_CYCLES - 1)) wtimer <= wtimer + 32'(cycle_strobe);",
+   "new": "else if (wtimer < 32'(WINDOW_CYCLES + 1)) wtimer <= wtimer + 32'(cycle_strobe);"
+  },
+  {
+   "id": "G_dcache_L138_GT_GE",
+   "file": "dcache.sv",
+   "line": 138,
+   "op": "GT_GE",
+   "old": "else if (we)               dmiss = !hit || (DC_WRITE_LATENCY > 1);",
+   "new": "else if (we)               dmiss = !hit || (DC_WRITE_LATENCY >= 1);"
+  },
+  {
+   "id": "G_mem_model_L109_XOR_AND",
+   "file": "mem_model.sv",
+   "line": 109,
+   "op": "XOR_AND",
+   "old": "lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};",
+   "new": "lfsr <= {lfsr[14:0], lfsr[15] & lfsr[13] ^ lfsr[12] ^ lfsr[10]};"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L169_CONST_PLUS",
+   "file": "rv32_top_pipelined.sv",
+   "line": 169,
+   "op": "CONST_PLUS",
+   "old": "assign PCPlus4F_to_FETCH=A_PC_to_imem_and_ALU+ 32'd4;",
+   "new": "assign PCPlus4F_to_FETCH=A_PC_to_imem_and_ALU+ 32'd5;"
+  },
+  {
+   "id": "G_write_guard_L87_CONST_PLUS",
+   "file": "write_guard.sv",
+   "line": 87,
+   "op": "CONST_PLUS",
+   "old": "p = 8'(16'(f) * 16'd167);",
+   "new": "p = 8'(16'(f) * 16'd168);"
+  },
+  {
+   "id": "G_dcache_L256_ADD_SUB",
+   "file": "dcache.sv",
+   "line": 256,
+   "op": "ADD_SUB",
+   "old": "cnt_refill_after_bypass <= cnt_refill_after_bypass + 1;",
+   "new": "cnt_refill_after_bypass <= cnt_refill_after_bypass - 1;"
+  },
+  {
+   "id": "G_mem_model_L75_SUB_ADD",
+   "file": "mem_model.sv",
+   "line": 75,
+   "op": "SUB_ADD",
+   "old": "assign line_w = {addr_q[ADDR_BITS+1:$clog2(LINE_BYTES)], {($clog2(LINE_BYTES) - 2){1'b0}}};",
+   "new": "assign line_w = {addr_q[ADDR_BITS+1:$clog2(LINE_BYTES)], {($clog2(LINE_BYTES) + 2){1'b0}}};"
+  },
+  {
+   "id": "G_rv32_top_pipelined_L393_TERN_SWAP",
+   "file": "rv32_top_pipelined.sv",
+   "line": 393,
+   "op": "TERN_SWAP",
+   "old": "assign SrcAE      = ALUSrcAE ? PCE     : FwdRD1E;",
+   "new": "assign SrcAE      = ALUSrcAE ? FwdRD1E : PCE;"
+  }
+ ],
+ "controls": [
+  {
+   "id": "CONTROL_comment_a",
+   "file": "hazard_unit.sv",
+   "old": "        assign ForwardAE = ((Rs1E == RdM) && RegWriteM && (RdM != 5'd0)) ? 2'b10 :",
+   "new": "        assign ForwardAE = ((Rs1E == RdM) && RegWriteM && (RdM != 5'd0)) ? 2'b10 :  // legal control"
+  },
+  {
+   "id": "CONTROL_comment_b",
+   "file": "hazard_unit.sv",
+   "old": "        assign ForwardBE = ((Rs2E == RdM) && RegWriteM && (RdM != 5'd0)) ? 2'b10 :",
+   "new": "        assign ForwardBE = ((Rs2E == RdM) && RegWriteM && (RdM != 5'd0)) ? 2'b10 :  // legal control"
+  },
+  {
+   "id": "CONTROL_ws_a",
+   "file": "dcache.sv",
+   "old": "    assign index = addr[OFFSET_BITS +: INDEX_BITS];",
+   "new": "    assign index = addr[OFFSET_BITS +: INDEX_BITS];   "
+  },
+  {
+   "id": "CONTROL_ws_b",
+   "file": "dcache.sv",
+   "old": "    assign tag   = addr[31 -: TAG_BITS];",
+   "new": "    assign tag   = addr[31 -: TAG_BITS];   "
+  }
+ ],
+ "rtl_manifest": {
+  ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "alu.sv": "d6999acc3f18f773ba968d86b27de427f87978d6a3cd3c4b67cee7b07bfc10d0",
+  "alu_decoder.sv": "52d41c4903e8210f0c9c7876954bf4f6896955cee926d13b52c0bf0d5b7bb101",
+  "cache_system.sv": "81d0c61a22764143903446c961b56148af7613048f275e339b65eff0b827cb2a",
+  "control_unit.sv": "d4ad416aeff80c66a83f5a8a341046a382d8762efed0c662e143ac73dcbce37c",
+  "core_only.sv": "18b617f175bec53b3ee865f8c744ca854aec2cf4b035ce16a5fe46e6dc58675e",
+  "d_e_reg.sv": "817f1113e7af3ff0d3ed715c19dddcf00547424ef203417126cb9fb40b59491d",
+  "dcache.sv": "03c2a0949c5b73651f148bc693c311d26d939458419513d9e8600a49d33fb6c7",
+  "dmem.sv": "70562fe1bb1f012766f890055e3790296ea3a3e7fd29bfc900f471db8053c941",
+  "e_m_reg.sv": "162f8b64a2a3d1dbbd04ff9bb67d799fd39c3c294d4220aca58c71cefc58753b",
+  "f_d_reg.sv": "ded3753871933bb15098b1bbd55cfa963a9e9fbd7251b473898d445a7c42aaf9",
+  "hazard_unit.sv": "e1d06c403688950f6847216799b1ec12fa6aecb726c2dd9a7086470970c96ffb",
+  "icache.sv": "1d9d728822dedd6772b89e05b50ec06a1e1f98a4ebb8003e277f480e829f575a",
+  "imem.sv": "bf49a68f47a5b3d4632043105008b4351aab4677206c48c688d9569c5d91bd40",
+  "immediate_generator.sv": "22cd6e776594634a7394d04312a7fc5b8723b20ec073976fc712b877dd3cd016",
+  "m_w_reg.sv": "226ea4d17d24535f072c16ee3c5645ea20d818272dcdfeaf3c779bddcd5c7918",
+  "main_decoder.sv": "6b60e9e75912f7dd10ffe779402a7e5afc4c77b20c1fda06d5eea8501f0dbb99",
+  "mem_model.sv": "88bd3c39614f5d550e3763886986045256fd3422769ff5036f5d1df6d8442753",
+  "pc.sv": "1e9b04b766b5679fbbc1827a2f88e4f93941c9a30bd56ec9f0eb13a314bb50e9",
+  "regfile.sv": "05270eac28ddc450502f4a528e843ec0ee428f165a51c3bdca7e51ca5427905a",
+  "rv32_top_pipelined.sv": "2d0360ae6c0589f575b9dd06df4958eff61dd986350b5a1e24e25921fb582ea3",
+  "write_guard.sv": "2228e6588ef9420ed12a26f045f15531ecc0c6f74dcd99abb23bffc0f29932ee"
+ }
+}

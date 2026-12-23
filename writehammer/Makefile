@@ -108,8 +108,16 @@ test-guard: attacks
 guard-integration: attacks
 	$(RUN) $(PY) tests/guard_integration.py --csv work/guard_integration/results_full.csv
 
+# the frozen suite plus the independent specification checkers (tests/spec_checks.py): resolves P6 by assertion, not by timeout
 test-mutants:
+	$(RUN) $(PY) tests/vx_extended_suite.py
+
+# the original frozen-suite-only runner, kept for the original-campaign comparison
+test-mutants-original:
 	$(RUN) $(PY) tests/run_mutants.py
+
+test-spec:
+	$(RUN) $(PY) tests/spec_checks.py
 
 # Targets wired to the task that implements them. Until then each prints NOT IMPLEMENTED and fails.
 wear:

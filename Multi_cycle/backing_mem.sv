@@ -44,7 +44,7 @@ always_ff @(posedge clk or negedge rst_n) begin
 end
 
 logic [31:0] b;
-assign b={addr[$clog2(DEPTH)+1:4],2'b00};
+assign b=32'({addr[$clog2(DEPTH)+1:4],2'b00});   // explicit zero-extend (was implicit; lint WIDTHEXPAND)
 assign rdata=done? {mem[b+3],mem[b+2],mem[b+1],mem[b]} : 0;           
 
 always_comb begin

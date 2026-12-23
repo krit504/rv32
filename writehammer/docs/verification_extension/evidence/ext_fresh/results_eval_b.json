@@ -1,0 +1,277 @@
+[
+ {
+  "id": "F_dcache_L184_NEG_if",
+  "list": "eval",
+  "affected_files": [
+   "dcache.sv"
+  ],
+  "equivalence_argument": null,
+  "baseline_rtl_manifest_sha256": "fdeee6869f9171b4517c606b6a684337dbfed402f4c0bcf982c4189711e14a31",
+  "tests": [
+   {
+    "test": "spec_checks",
+    "cmd": [
+     "tests/spec_checks.py"
+    ],
+    "config": {
+     "seeds": "test-internal fixed seeds",
+     "env": {
+      "SPEC_ONLY": "legal",
+      "SPEC_LEGAL_ONLY": "1"
+     }
+    },
+    "outcome": "CONFIRMED_FAIL",
+    "evidence": {
+     "rc": 1,
+     "duration_s": 7.99,
+     "summary": "[spec_checks] 26/46 passed",
+     "passed": 26,
+     "total": 46,
+     "first_mismatch": "FAIL  legal HALT halt_after_loads c1l1: SPECFAIL dstore cycle=17 T2 load reported tr_size=1, documented 4; SPECFAIL dstore cycle=18 T2 load reported tr_size=1, documented 4"
+    },
+    "log": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/logs/F_dcache_L184_NEG_if/spec_checks.log"
+   }
+  ],
+  "started": "2026-12-21 00:53:01+0530",
+  "patches": [
+   {
+    "file": "dcache.sv",
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/rtl/dcache.sv",
+    "old_snippet": "if (!we)                       tr_size = 3'd4;",
+    "new_snippet": "if (!(!we))                       tr_size = 3'd4;",
+    "sha256_before": "03c2a0949c5b73651f148bc693c311d26d939458419513d9e8600a49d33fb6c7",
+    "sha256_after": "4d2614b6817322ba8800146db32232a0e6723a64b80a132745ef19ba8178e990",
+    "occurrences": 1
+   }
+  ],
+  "artifacts": [
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l1_D1stress/s.vvp",
+    "sha256": "bae9e6738fe424c1e5351a5ab979c48d63f3a697be78f92d7630fe0d8d246daa",
+    "size": 1123568,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l3/s.vvp",
+    "sha256": "f0443c9f51d77a0fe40885844b29c28bfabd228a2a8c559bfd0b685897c4e646",
+    "size": 671766,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l3_D1stress/s.vvp",
+    "sha256": "31849a2cbd145aeb81fdaf3cfffbc5a6bb1f43896232b0eecc552060a48cc6ff",
+    "size": 1123569,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l5r/s.vvp",
+    "sha256": "18451f1ae83f51dde4402821e5edba8ebda6ae666bb1ab397ba226965c1ec874",
+    "size": 671998,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l5r_ALWAYS/s.vvp",
+    "sha256": "1631d5666de2b287f714116ddd1152ea227e52517b4157078c3c5c8b580e9fdf",
+    "size": 672002,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l10_D1stress/s.vvp",
+    "sha256": "30978f3f1249a0e893695f3e526c39580a43748f5365901fc077eb30f3a6b776",
+    "size": 1123577,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l1/s.vvp",
+    "sha256": "6cfabed8c9fe932ab03fa58cdf637e79abe3a19455200a21b0d947c60b40e788",
+    "size": 671765,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c0l2/s.vvp",
+    "sha256": "e8a36dd4ce0088cf3111df2aafd063bad8ccde773df54181b852ef8b7cd65479",
+    "size": 504931,
+    "mentions_mutated_source": false
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l5r_D1stress/s.vvp",
+    "sha256": "785104a69244cffd2fe9b729a30a62954ea63981ba9919f84e37c21465f40f8c",
+    "size": 1123801,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l10_ALWAYS/s.vvp",
+    "sha256": "ef9c28f89b53315fd575accfb7c01a9bb612c055a1a97e4d49540b8936fc7185",
+    "size": 671778,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l1_ALWAYS/s.vvp",
+    "sha256": "28200e06fafa003aeb0ba3049531ebd77bf06a36666cf307946b01c8bb744c4f",
+    "size": 671769,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l3_ALWAYS/s.vvp",
+    "sha256": "bab37b9c4347d730b8cabdd0910dbcde62aacb4e505bd91f2e9f904452ade384",
+    "size": 671770,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L184_NEG_if/work/spec/legal_c1l10/s.vvp",
+    "sha256": "9febaf1641b6ebd11b99c7c35170cf8e32432a1efd62da36d534b1b71b156b7a",
+    "size": 671774,
+    "mentions_mutated_source": true
+   }
+  ],
+  "artifact_reached_run": true,
+  "verdict": "CONFIRMED_FAILURE",
+  "finished": "2026-12-21 00:53:09+0530",
+  "site": {
+   "id": "F_dcache_L184_NEG_if",
+   "file": "dcache.sv",
+   "line": 184,
+   "op": "NEG_if",
+   "old": "if (!we)                       tr_size = 3'd4;",
+   "new": "if (!(!we))                       tr_size = 3'd4;"
+  }
+ },
+ {
+  "id": "F_dcache_L159_CONST_1_0",
+  "list": "eval",
+  "affected_files": [
+   "dcache.sv"
+  ],
+  "equivalence_argument": null,
+  "baseline_rtl_manifest_sha256": "fdeee6869f9171b4517c606b6a684337dbfed402f4c0bcf982c4189711e14a31",
+  "tests": [
+   {
+    "test": "spec_checks",
+    "cmd": [
+     "tests/spec_checks.py"
+    ],
+    "config": {
+     "seeds": "test-internal fixed seeds",
+     "env": {
+      "SPEC_ONLY": "legal",
+      "SPEC_LEGAL_ONLY": "1"
+     }
+    },
+    "outcome": "SIM_TIMEOUT",
+    "evidence": {
+     "rc": 1,
+     "duration_s": 24.92,
+     "summary": "[spec_checks] 38/46 passed",
+     "passed": 38,
+     "total": 46,
+     "first_mismatch": "FAIL  legal STORE store_a c1l1 D1stress: SPECFAIL dstore cycle=38 P1 request live for 13 cycles, bound 12 (MAXLAT=1) derived from one-request-at-a-time memory; PYFAIL run ended in the generic TIMEOUT; PYFAIL HALT store never reached bypass=1 wb=0 bp=0",
+     "detail": "simulated-cycle timeout (noncompletion), not a value mismatch"
+    },
+    "log": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/logs/F_dcache_L159_CONST_1_0/spec_checks.log"
+   }
+  ],
+  "started": "2026-12-21 00:53:09+0530",
+  "patches": [
+   {
+    "file": "dcache.sv",
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/rtl/dcache.sv",
+    "old_snippet": "mem_valid = 1'b1; mem_we = 1'b1; mem_addr = victim_base;",
+    "new_snippet": "mem_valid = 1'b0; mem_we = 1'b1; mem_addr = victim_base;",
+    "sha256_before": "03c2a0949c5b73651f148bc693c311d26d939458419513d9e8600a49d33fb6c7",
+    "sha256_after": "296e4f08a81f587ab000e8ce6b4f3023ccc2fbe456546e4c6dc4b527e99d8d59",
+    "occurrences": 1
+   }
+  ],
+  "artifacts": [
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l1_D1stress/s.vvp",
+    "sha256": "72f4b6ed381706acae2e3da29a86d42badcdac63c53a07c553b10d746cba7021",
+    "size": 1123625,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l3/s.vvp",
+    "sha256": "2d96f233eab3733651409ddf13b034e9100bd94cc96ebe50098887f4e806d4a6",
+    "size": 671823,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l3_D1stress/s.vvp",
+    "sha256": "5afb67597ff7f9deb0484310344f2922c3509b98deb7a9bba2b96fcf17dd3703",
+    "size": 1123626,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l5r/s.vvp",
+    "sha256": "0b2e46f8ed93b396a1f477b2bb67e32daa81ec2b59000b763f7c1ff2b9d6ddfe",
+    "size": 672055,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l5r_ALWAYS/s.vvp",
+    "sha256": "8bff466abc43b953140ed77e9033b230e71d0906cc062941f5cb5a3dcc7beb3a",
+    "size": 672059,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l10_D1stress/s.vvp",
+    "sha256": "169e660a57695fe53d265e9a6397d12bbded6b846086ced70a8927335cefa504",
+    "size": 1123634,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l1/s.vvp",
+    "sha256": "615383cdffdab1e0fc621bf25240bea39c7f3bac499e49278175328e4b0d837e",
+    "size": 671822,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c0l2/s.vvp",
+    "sha256": "34a38b3fbe3ed7424a07eccc779ef41aaaf46e3fe8e561eb397ff5b142b2789b",
+    "size": 504985,
+    "mentions_mutated_source": false
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l5r_D1stress/s.vvp",
+    "sha256": "82b1233f7a4f2995f994a4edf1150a34d19a7406173a36e5370f898940998bc6",
+    "size": 1123858,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l10_ALWAYS/s.vvp",
+    "sha256": "1b7a06939001e044f3f53282599607ffde2fa8d9381d3ffeff031172552f637f",
+    "size": 671835,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l1_ALWAYS/s.vvp",
+    "sha256": "b431015c642fd7b8a8b94dda3ffa60429910b8afbfe3ff28c00da1fcae419ddf",
+    "size": 671826,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l3_ALWAYS/s.vvp",
+    "sha256": "d483c16e0f39ed02436ebdf77437f8019314dd40bfb3174494bf81e79784024e",
+    "size": 671827,
+    "mentions_mutated_source": true
+   },
+   {
+    "path": "/tmp/claude-1000/s/092570810192/scratchpad/ext_fresh/eval_b/jobs/F_dcache_L159_CONST_1_0/work/spec/legal_c1l10/s.vvp",
+    "sha256": "7d5d4c1fab09c174d9cba9b4aa0f2bec8e3c5f7dfadf4dbd722250c9337ec357",
+    "size": 671831,
+    "mentions_mutated_source": true
+   }
+  ],
+  "artifact_reached_run": true,
+  "verdict": "DETECTED_BY_SIM_TIMEOUT_ONLY",
+  "finished": "2026-12-21 00:53:34+0530",
+  "site": {
+   "id": "F_dcache_L159_CONST_1_0",
+   "file": "dcache.sv",
+   "line": 159,
+   "op": "CONST_1_0",
+   "old": "mem_valid = 1'b1; mem_we = 1'b1; mem_addr = victim_base;",
+   "new": "mem_valid = 1'b0; mem_we = 1'b1; mem_addr = victim_base;"
+  }
+ }
+]

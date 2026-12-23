@@ -1,0 +1,140 @@
+{
+ "id": "G_rv32_top_pipelined_L127_ADD_SUB",
+ "site": {
+  "id": "G_rv32_top_pipelined_L127_ADD_SUB",
+  "file": "rv32_top_pipelined.sv",
+  "line": 127,
+  "op": "ADD_SUB",
+  "old": "lfsr_i <= 16'(INJECT_STALL_SEED * 40503 + 12345);",
+  "new": "lfsr_i <= 16'(INJECT_STALL_SEED * 40503 - 12345);"
+ },
+ "experiments": [
+  {
+   "title": "stall injection enabled (seed 3), storm + loads",
+   "params": {
+    "CACHES": 1,
+    "LAT": 2
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_inject.lfsr_i",
+      "tb_spec.dut.u_hazard_unit.imiss",
+      "tb_spec.dut.imiss",
+      "tb_spec.dut.u_hazard_unit.StallF"
+     ],
+     "first_act_ps": 5000,
+     "outside_module_diffs": 122,
+     "observed": {
+      "IFACE": [
+       "tb_spec.hchk.mmio_addr",
+       "tb_spec.hchk.mmio_wdata",
+       "tb_spec.hchk.mmio_we",
+       "tb_spec.mmio_addr",
+       "tb_spec.mmio_wdata"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we",
+       "tb_spec.g_ds.dchk.aw_valid"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=1 halted=1 req=97 bypass_stores=0 wb_before_store=0 backpressure=24 tr=97"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [
+       "SPECFAIL iccnt cycle=776 C2 ic_cnt_stall=253 but cycles with imiss=1 counted independently = 385"
+      ],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=1 halted=1 req=93 bypass_stores=0 wb_before_store=0 backpressure=33 tr=93"
+      ],
+      "arch": [
+       "ARCH reghash=16357d6f memhash=ac7e764d"
+      ],
+      "specfail": [
+       "SPECFAIL iccnt cycle=791 C2 ic_cnt_stall=232 but cycles with imiss=1 counted independently = 375"
+      ],
+      "timeout": false
+     }
+    },
+    {
+     "program": "halt_after_loads",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_inject.lfsr_i",
+      "tb_spec.dut.u_hazard_unit.imiss",
+      "tb_spec.dut.imiss",
+      "tb_spec.dut.u_hazard_unit.StallF"
+     ],
+     "first_act_ps": 5000,
+     "outside_module_diffs": 120,
+     "observed": {
+      "IFACE": [
+       "tb_spec.hchk.mmio_addr",
+       "tb_spec.hchk.mmio_wdata",
+       "tb_spec.hchk.mmio_we",
+       "tb_spec.mmio_addr",
+       "tb_spec.mmio_wdata"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.g_ds.dchk.aw_valid",
+       "tb_spec.g_ds.dchk.tr_addr"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=1 halted=1 req=4 bypass_stores=0 wb_before_store=0 backpressure=0 tr=4"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [
+       "SPECFAIL iccnt cycle=43 C2 ic_cnt_stall=12 but cycles with imiss=1 counted independently = 19"
+      ],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=1 halted=1 req=3 bypass_stores=0 wb_before_store=0 backpressure=0 tr=3"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [
+       "SPECFAIL iccnt cycle=38 C2 ic_cnt_stall=12 but cycles with imiss=1 counted independently = 19"
+      ],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 2,
+   "observed": 2,
+   "arch_differs": 0,
+   "summary_differs": 2,
+   "checker_fails": 2,
+   "runs_n": 2
+  },
+  {
+   "title": "stall injection enabled (seed 3), CACHES=0",
+   "error": "not enough values to unpack (expected 2, got 1)"
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "id": "G_cache_system_L174_CONST_PLUS",
+ "site": {
+  "id": "G_cache_system_L174_CONST_PLUS",
+  "file": "cache_system.sv",
+  "line": 174,
+  "op": "CONST_PLUS",
+  "old": ".peek_addr(OBSERVE ? {32'd12, 32'd8, 32'd4, 32'd0, peek_word, 2'b00} : '0),",
+  "new": ".peek_addr(OBSERVE ? {32'd13, 32'd8, 32'd4, 32'd0, peek_word, 2'b00} : '0),"
+ },
+ "runs": [
+  {
+   "program": "store_a",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 0,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.peek_addr"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 0,
+   "propagated_examples": [],
+   "observed": {},
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  }
+ ],
+ "waveforms": [
+  "G_cache_system_L174_CONST_PLUS_baseline_store_a_c1l1.vcd.gz",
+  "G_cache_system_L174_CONST_PLUS_mutant_store_a_c1l1.vcd.gz"
+ ],
+ "consumers": {},
+ "summary": {
+  "activated_runs": 12,
+  "runs": 12,
+  "propagated_runs": 0,
+  "observed_runs": 0,
+  "new_checker_fail_runs": 0,
+  "baseline_specfail": 0
+ }
+}

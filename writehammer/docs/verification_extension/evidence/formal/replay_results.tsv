@@ -1,0 +1,16 @@
+V1_contract_OB1_L2	bmc	formal_fail_step=1	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+V1_contract_OB1_L2	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+V1_contract_OB2_L2	bmc	formal_fail_step=3	replay_first_divergence=1	trace_steps=5	B_first_accept_step=2 B_first_done_step=3 B_accept_to_done=1 (documented L=2)	CONFIRMED_ON_RTL
+V1_contract_OB2_L2	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=1	trace_steps=5	B_first_accept_step=2 B_first_done_step=3 B_accept_to_done=1 (documented L=2)	CONFIRMED_ON_RTL
+V1_contract_OB2_L3	bmc	formal_fail_step=4	replay_first_divergence=1	trace_steps=6	B_first_accept_step=2 B_first_done_step=4 B_accept_to_done=2 (documented L=3)	CONFIRMED_ON_RTL
+V1_contract_OB2_L3	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=1	trace_steps=6	B_first_accept_step=2 B_first_done_step=4 B_accept_to_done=2 (documented L=3)	CONFIRMED_ON_RTL
+V1_noready_L1	bmc	formal_fail_step=2	replay_first_divergence=2	trace_steps=4	B_first_accept_step=2 B_first_done_step=3 B_accept_to_done=1 (documented L=1)	CONFIRMED_ON_RTL
+V1_noready_L1	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=2	trace_steps=4	B_first_accept_step=2 B_first_done_step=3 B_accept_to_done=1 (documented L=1)	CONFIRMED_ON_RTL
+V1_full_L2	bmc	formal_fail_step=1	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+V1_full_L2	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+V1_accept_L2	bmc	formal_fail_step=1	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+V1_accept_L2	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=1	trace_steps=3	B_first_accept_step=2 B_first_done_step=-1 B_accept_to_done=-3 (documented L=2)	CONFIRMED_ON_RTL
+CTRL_visible_V4_noready	bmc	formal_fail_step=3	replay_first_divergence=3	trace_steps=5	B_first_accept_step=1 B_first_done_step=4 B_accept_to_done=3 (documented L=2)	CONFIRMED_ON_RTL
+CTRL_visible_V4_noready	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=3	trace_steps=5	B_first_accept_step=1 B_first_done_step=4 B_accept_to_done=3 (documented L=2)	CONFIRMED_ON_RTL
+CTRL_visible_V7_noready	bmc	formal_fail_step=3	replay_first_divergence=3	trace_steps=5	B_first_accept_step=1 B_first_done_step=3 B_accept_to_done=2 (documented L=3)	CONFIRMED_ON_RTL
+CTRL_visible_V7_noready	pdr	formal_fail_step=n/a(pdr: trace depth)	replay_first_divergence=3	trace_steps=5	B_first_accept_step=1 B_first_done_step=3 B_accept_to_done=2 (documented L=3)	CONFIRMED_ON_RTL

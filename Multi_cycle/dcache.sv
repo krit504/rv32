@@ -83,6 +83,7 @@ always_ff @(posedge clk or negedge rst_n) begin
                 state<=LOOKUP;
             end
         end
+        default: state<=LOOKUP;   // encoding 2'b11 is unreachable; recover instead of locking up (lint CASEINCOMPLETE)
         endcase
     end
 end

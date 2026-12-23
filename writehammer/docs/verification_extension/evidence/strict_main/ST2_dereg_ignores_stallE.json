@@ -1,0 +1,264 @@
+{
+ "id": "ST2_dereg_ignores_stallE",
+ "list": "stall",
+ "affected_files": [
+  "d_e_reg.sv"
+ ],
+ "equivalence_argument": null,
+ "baseline_rtl_manifest_sha256": "fdeee6869f9171b4517c606b6a684337dbfed402f4c0bcf982c4189711e14a31",
+ "tests": [
+  {
+   "test": "cache_integration",
+   "cmd": [
+    "tests/cache_integration.py"
+   ],
+   "config": {
+    "seeds": "test-internal fixed seeds",
+    "env": {}
+   },
+   "outcome": "CONFIRMED_FAIL",
+   "evidence": {
+    "rc": 1,
+    "duration_s": 1.21,
+    "summary": "[cache_integration] 16/36 passed",
+    "passed": 16,
+    "total": 36,
+    "first_mismatch": "FAIL L=1 store_miss_hit_load: x6=00000000 exp 00000007"
+   },
+   "log": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/logs/ST2_dereg_ignores_stallE/cache_integration.log"
+  }
+ ],
+ "started": "2026-12-20 12:08:48+0530",
+ "patches": [
+  {
+   "file": "d_e_reg.sv",
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/rtl/d_e_reg.sv",
+   "old_snippet": "    else if (StallE) begin\n        // hold\n    end\n",
+   "new_snippet": "",
+   "sha256_before": "817f1113e7af3ff0d3ed715c19dddcf00547424ef203417126cb9fb40b59491d",
+   "sha256_after": "402cdb50cabf47a1dca2f86027f21aed740bc2f2732bc1cc2b48c18752c2c96a",
+   "occurrences": 1
+  }
+ ],
+ "artifacts": [
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_allocates_l3/ci.vvp",
+   "sha256": "e162c67152ed1c2a8a1aa794d18769aefa2c212956569f7e0b46aa5efdae5eb6",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/producer_loadmiss_consumer_l3/ci.vvp",
+   "sha256": "b786e72b06c13b33d61f3d59029bf76a5c0917934cc40d4cad3007d37300294c",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/first_fetch_l2/ci.vvp",
+   "sha256": "ab5d8f1eeaccc37bef9b01620a17b172c3fa38211a8fe378e5785a20bc1efcb7",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/first_fetch_l10/ci.vvp",
+   "sha256": "9962db0d9a07b42f0264547b79dc11cc28e2b7bd0481872f807651f96f97ef10",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/dmiss_taken_branch_l1/ci.vvp",
+   "sha256": "2823085df5a6d055cf443b5c98987a98fd6b65848f864c3402b73bd354a6ff00",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/loop_fits_l10/ci.vvp",
+   "sha256": "b5aeb3d727b1a8d64e029c81e795866d7c0c76e3807a538fa977cb27bbac662e",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_allocates_l1/ci.vvp",
+   "sha256": "3466735e7f76d4e169394f0de33a18e4dbfb5fff206d1425713b4657b45a975c",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/branch_uncached_block_l2/ci.vvp",
+   "sha256": "5afe18335a8de7df35ed91b8a3f6214de2c68cbc28b02303739c48c7d93150cd",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_allocates_l10/ci.vvp",
+   "sha256": "5c79c374741e1ecf97b305c11f416a394d0813584e7e8c47ece8a4487617818d",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/producer_loadmiss_consumer_l1/ci.vvp",
+   "sha256": "93a9290ec1c0a84e149a09e9ad085bcdf79ae9b68ea32f4a6f3cbe3fc11b48fe",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_hit_load_l2/ci.vvp",
+   "sha256": "24c05e74ceaa7fbe1cd06d83e9df9889fb56f0735fff5155e9c111c45998512e",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/dmiss_taken_branch_l2/ci.vvp",
+   "sha256": "cb47d20d0d96eb159e07f05e0c47e97484652d91f5c1bd5c571dbb81abbf6625",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/first_fetch_l1/ci.vvp",
+   "sha256": "4dc1a72cc17e255a27b9c4b0ac32d770e1b8e3c6ce5618d9c2fcf2cdc8e1f941",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_hit_load_l1/ci.vvp",
+   "sha256": "797bbaaa3a809356188d79949894a40ef2ad205fb80fa83b1f758441092c31fc",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/dmiss_taken_branch_l3/ci.vvp",
+   "sha256": "d439f488fcb5c2ef27059087e661f416e1fb3878c30226f7d9e8b3fedca09043",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/imiss_with_lwstall_l1/ci.vvp",
+   "sha256": "61716ef96dbf7dffc1dc0537a85b3ca81888d8eda6f3a4bba6e6d97643f4eda0",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/producer_loadmiss_consumer_l10/ci.vvp",
+   "sha256": "f7e46a70f8d48701c4cc8ab5a6a51c6a323cf63e68f0cd583953550e6ff3ea6a",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/addrs_cache_size_apart_l1/ci.vvp",
+   "sha256": "1a75a2038027faddc742ed0a84aa725d6f74dfc6cab4cd9935be6c499013a86a",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/imiss_with_lwstall_l2/ci.vvp",
+   "sha256": "d575bdbc4d1c50cd23d4ee122c8746ff5557aed2476449320beb938657fa4dfc",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/dmiss_taken_branch_l10/ci.vvp",
+   "sha256": "30866e8996a1b9311590f7066df04a5f161e6de22725e118460a6a9132a9e387",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/addrs_cache_size_apart_l10/ci.vvp",
+   "sha256": "2c3ee72823517a1b98a2febaf4534bf2e1f8ae5b274866a2fb149211ab29610b",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/imiss_with_lwstall_l10/ci.vvp",
+   "sha256": "3c0da3a700018caed1e23760a9a77471f3c580fd1f03bc95aaf2a0b931a2019d",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_hit_load_l10/ci.vvp",
+   "sha256": "050382ed4e552518f28b6c5506ab0b3cf2c983f3d5c4e22d8e05bef22c8677f7",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/producer_loadmiss_consumer_l2/ci.vvp",
+   "sha256": "bd07648b573a83a7984279c22d9d9bf3f74869d4e5a5cc542091970c68ab4a89",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/first_fetch_l3/ci.vvp",
+   "sha256": "0a9b144c9a9b8f5081ad12b1ce85c2cc1d2359ade7752b7a95d865a3f3b7bd01",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/branch_uncached_block_l1/ci.vvp",
+   "sha256": "f0ed62e0b804d36cd7b2c22d55c4a70c35b4a21ce319524483790f929b15a424",
+   "size": 242030,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/branch_uncached_block_l10/ci.vvp",
+   "sha256": "707770a5a3d058d0cb0ac57e3f57d9511cefab68fd00fd662e32e554bd85ab3b",
+   "size": 242034,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_allocates_l2/ci.vvp",
+   "sha256": "b9cecf202b41718649a88e45d0dcb472590d2629ba227ce8e0638259048fd274",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/loop_fits_l2/ci.vvp",
+   "sha256": "be99486a098ee374c6db729df9e3c629c9317157babcb4b125545d905f4bc897",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/branch_uncached_block_l3/ci.vvp",
+   "sha256": "6dbc7686a4daf408f7da8c6b7969f03d3e2abc59ac6485d8c596f92ef4fdf537",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/imiss_with_lwstall_l3/ci.vvp",
+   "sha256": "a3b79c102d93959ff2d8dab8ccb7547843be837619570cf414ec27387412a095",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/store_miss_hit_load_l3/ci.vvp",
+   "sha256": "d9f5f0ce741eb6422bb733c59b9c6b60d89752bc51b504462edfde23ab94a655",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/addrs_cache_size_apart_l3/ci.vvp",
+   "sha256": "3ed31c38a80a3669667b5d34ab46c41de5d6b1352c462402b35d41ec7d2567c0",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/addrs_cache_size_apart_l2/ci.vvp",
+   "sha256": "dc188f90b59a6f48b709212f65a62925022fefbe357b6bcd9b4d1f1efca5a43a",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/loop_fits_l3/ci.vvp",
+   "sha256": "912e08cb93ae68c26642d13fa809962c25383b487b7501acd6087bdbe93e9dfa",
+   "size": 242031,
+   "mentions_mutated_source": true
+  },
+  {
+   "path": "/tmp/claude-1000/s/092570810192/scratchpad/snap_strict3/writehammer/work_strict/strict_mutants/jobs/ST2_dereg_ignores_stallE/work/cache_int/loop_fits_l1/ci.vvp",
+   "sha256": "f0cc97b849f8ea564c778538c6ba1de5c986e51b669738d4ef13e53767b72f36",
+   "size": 242030,
+   "mentions_mutated_source": true
+  }
+ ],
+ "artifact_reached_run": true,
+ "verdict": "CONFIRMED_FAILURE",
+ "finished": "2026-12-20 12:08:50+0530"
+}

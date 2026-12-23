@@ -1,0 +1,227 @@
+{
+ "id": "G_write_guard_L150_SUB_ADD",
+ "site": {
+  "id": "G_write_guard_L150_SUB_ADD",
+  "file": "write_guard.sv",
+  "line": 150,
+  "op": "SUB_ADD",
+  "old": "assign hot_store = hot[sidx[$clog2(NC) > 0 ? $clog2(NC) - 1 : 0:0]];",
+  "new": "assign hot_store = hot[sidx[$clog2(NC) > 0 ? $clog2(NC) + 1 : 0:0]];"
+ },
+ "experiments": [
+  {
+   "title": "D1 counters, line storm",
+   "params": {
+    "CACHES": 1,
+    "LAT": 1,
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 3,
+    "WG_M": 16
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=60 bypass_stores=0 wb_before_store=0 backpressure=30 tr=60"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=60 bypass_stores=0 wb_before_store=0 backpressure=30 tr=60"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_lines",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=50 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=6bd90083 memhash=4b09721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=50 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=6bd90083 memhash=4b09721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_loads",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=20 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=2bd963af memhash=ad0389ed"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=20 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=2bd963af memhash=ad0389ed"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 0,
+   "observed": 0,
+   "arch_differs": 0,
+   "summary_differs": 0,
+   "checker_fails": 0,
+   "runs_n": 3
+  },
+  {
+   "title": "D2 counters, line storm",
+   "params": {
+    "CACHES": 1,
+    "LAT": 1,
+    "DETECTOR": 3,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 3,
+    "WG_M": 16
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=55 bypass_stores=23 wb_before_store=0 backpressure=30 tr=55"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=55 bypass_stores=23 wb_before_store=0 backpressure=30 tr=55"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_lines",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=0 req=86 bypass_stores=54 wb_before_store=0 backpressure=51 tr=86"
+      ],
+      "arch": [],
+      "specfail": [],
+      "timeout": true
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=0 req=86 bypass_stores=54 wb_before_store=0 backpressure=51 tr=86"
+      ],
+      "arch": [],
+      "specfail": [],
+      "timeout": true
+     }
+    },
+    {
+     "program": "storm_loads",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=93 bypass_stores=43 wb_before_store=1 backpressure=22 tr=93"
+      ],
+      "arch": [
+       "ARCH reghash=8d82132f memhash=c4875fd1"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=93 bypass_stores=43 wb_before_store=1 backpressure=22 tr=93"
+      ],
+      "arch": [
+       "ARCH reghash=8d82132f memhash=c4875fd1"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 0,
+   "observed": 0,
+   "arch_differs": 0,
+   "summary_differs": 0,
+   "checker_fails": 0,
+   "runs_n": 3
+  }
+ ]
+}

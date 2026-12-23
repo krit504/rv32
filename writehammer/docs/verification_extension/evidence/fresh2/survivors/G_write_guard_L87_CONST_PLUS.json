@@ -1,0 +1,285 @@
+{
+ "id": "G_write_guard_L87_CONST_PLUS",
+ "site": {
+  "id": "G_write_guard_L87_CONST_PLUS",
+  "file": "write_guard.sv",
+  "line": 87,
+  "op": "CONST_PLUS",
+  "old": "p = 8'(16'(f) * 16'd167);",
+  "new": "p = 8'(16'(f) * 16'd168);"
+ },
+ "experiments": [
+  {
+   "title": "D1 counters, line storm",
+   "params": {
+    "CACHES": 1,
+    "LAT": 1,
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 3,
+    "WG_M": 16
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=60 bypass_stores=0 wb_before_store=0 backpressure=30 tr=60"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=60 bypass_stores=0 wb_before_store=0 backpressure=30 tr=60"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_lines",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=50 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=6bd90083 memhash=4b09721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=50 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=6bd90083 memhash=4b09721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_loads",
+     "activated": false,
+     "act_signals": [],
+     "first_act_ps": null,
+     "outside_module_diffs": 0,
+     "observed": {},
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=20 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=2bd963af memhash=ad0389ed"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=100 bypass_stores=0 wb_before_store=0 backpressure=20 tr=100"
+      ],
+      "arch": [
+       "ARCH reghash=2bd963af memhash=ad0389ed"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 0,
+   "observed": 0,
+   "arch_differs": 0,
+   "summary_differs": 0,
+   "checker_fails": 0,
+   "runs_n": 3
+  },
+  {
+   "title": "D2 counters, line storm",
+   "params": {
+    "CACHES": 1,
+    "LAT": 1,
+    "DETECTOR": 3,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 3,
+    "WG_M": 16
+   },
+   "runs": [
+    {
+     "program": "storm60",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.widx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.sidx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[4].inc",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[4].cnt_n"
+     ],
+     "first_act_ps": 115000,
+     "outside_module_diffs": 554,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_be",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_bypass",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=55 bypass_stores=23 wb_before_store=0 backpressure=30 tr=55"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=60 bypass_stores=28 wb_before_store=0 backpressure=30 tr=60"
+      ],
+      "arch": [
+       "ARCH reghash=ff50f383 memhash=e709721d"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "storm_lines",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.widx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.sidx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[14].cnt_n",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[15].cnt_n"
+     ],
+     "first_act_ps": 115000,
+     "outside_module_diffs": 481,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_be",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_bypass",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=0 req=86 bypass_stores=54 wb_before_store=0 backpressure=51 tr=86"
+      ],
+      "arch": [],
+      "specfail": [],
+      "timeout": true
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=0 req=86 bypass_stores=54 wb_before_store=0 backpressure=51 tr=86"
+      ],
+      "arch": [],
+      "specfail": [],
+      "timeout": true
+     }
+    },
+    {
+     "program": "storm_loads",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.widx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.sidx",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[4].inc",
+      "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[4].cnt_n"
+     ],
+     "first_act_ps": 115000,
+     "outside_module_diffs": 580,
+     "observed": {
+      "IFACE": [
+       "tb_spec.dut.dc_mem_addr",
+       "tb_spec.dut.dc_mem_be",
+       "tb_spec.dut.dc_mem_done",
+       "tb_spec.dut.dc_mem_rdata",
+       "tb_spec.dut.dc_mem_valid"
+      ],
+      "TRACE": [
+       "tb_spec.dc_aw_valid",
+       "tb_spec.dc_tr_addr",
+       "tb_spec.dc_tr_bypass",
+       "tb_spec.dc_tr_valid",
+       "tb_spec.dc_tr_we"
+      ]
+     },
+     "arch_equal": false,
+     "summary_equal": false,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=93 bypass_stores=43 wb_before_store=1 backpressure=22 tr=93"
+      ],
+      "arch": [
+       "ARCH reghash=8d82132f memhash=c4875fd1"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=0 req=94 bypass_stores=43 wb_before_store=0 backpressure=21 tr=94"
+      ],
+      "arch": [],
+      "specfail": [],
+      "timeout": true
+     }
+    }
+   ],
+   "activated": 3,
+   "observed": 3,
+   "arch_differs": 1,
+   "summary_differs": 2,
+   "checker_fails": 0,
+   "runs_n": 3
+  }
+ ]
+}

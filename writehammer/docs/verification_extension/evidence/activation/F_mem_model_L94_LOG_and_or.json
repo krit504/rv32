@@ -1,0 +1,608 @@
+{
+ "id": "F_mem_model_L94_LOG_and_or",
+ "site": {
+  "id": "F_mem_model_L94_LOG_and_or",
+  "file": "mem_model.sv",
+  "line": 94,
+  "op": "LOG_and_or",
+  "old": "assign d_rdata = (d_done && !we_q) ? line : '0;",
+  "new": "assign d_rdata = (d_done || !we_q) ? line : '0;"
+ },
+ "runs": [
+  {
+   "program": "store_a",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 41,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      41
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      41
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 41,
+     "while_done_high": 22,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 44,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      44
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      44
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 44,
+     "while_done_high": 22,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 44,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      44
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      44
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 44,
+     "while_done_high": 22,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 32,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      32
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      32
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 32,
+     "while_done_high": 19,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 34,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      34
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      34
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 34,
+     "while_done_high": 19,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 34,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      34
+     ],
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      34
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 34,
+     "while_done_high": 19,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 4,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      4
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      4
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 4,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      4
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      4
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 4,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      4
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      4
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 7,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      7
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 7,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 7,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      7
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 7,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata"
+   ],
+   "activation_cycles_proxy": 7,
+   "propagated_outside_module": 3,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      7
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 7,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": []
+  }
+ ],
+ "waveforms": [
+  "F_mem_model_L94_LOG_and_or_baseline_store_a_c1l1.vcd.gz",
+  "F_mem_model_L94_LOG_and_or_mutant_store_a_c1l1.vcd.gz"
+ ],
+ "consumers": {
+  "dc_mem_rdata": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv"
+  ]
+ },
+ "summary": {
+  "activated_runs": 12,
+  "runs": 12,
+  "propagated_runs": 12,
+  "observed_runs": 12,
+  "new_checker_fail_runs": 0,
+  "baseline_specfail": 0
+ }
+}

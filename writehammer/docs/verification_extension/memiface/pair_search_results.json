@@ -1,0 +1,363 @@
+[
+ {
+  "kindA": "correct",
+  "kindB": "lazy_accept",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 156,
+  "first_hidden": {
+   "cycle": 1,
+   "note": "t=1 vI=0 vD=1 lat{('D', 1): 3} A=done(0,0)rdy(False,1) B=done(0,0)rdy(0,0)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "first_visible": null,
+  "hidden_only_possible": true
+ },
+ {
+  "kindA": "correct",
+  "kindB": "lazy_accept",
+  "depth": 16,
+  "lats": [
+   1,
+   2,
+   3
+  ],
+  "states_explored": 418,
+  "first_hidden": {
+   "cycle": 1,
+   "note": "t=1 vI=0 vD=1 lat{('D', 1): 1} A=done(0,0)rdy(False,1) B=done(0,0)rdy(0,0)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "first_visible": {
+   "cycle": 2,
+   "note": "t=2 vI=0 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(0,0)rdy(False,1)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "prio_swap",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 166,
+  "first_hidden": {
+   "cycle": 1,
+   "note": "t=1 vI=1 vD=1 lat{('D', 1): 3, ('I', 1): 3} A=done(0,0)rdy(False,1) B=done(0,0)rdy(1,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "first_visible": {
+   "cycle": 4,
+   "note": "t=4 vI=1 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(True,0)rdy(False,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "age_priority",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 289,
+  "first_hidden": {
+   "cycle": 5,
+   "note": "t=5 vI=1 vD=1 lat{('D', 2): 3, ('I', 1): 3} A=done(0,0)rdy(False,1) B=done(0,0)rdy(True,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "first_visible": {
+   "cycle": 8,
+   "note": "t=8 vI=1 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(True,0)rdy(False,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "age_priority",
+  "depth": 16,
+  "lats": [
+   1,
+   2,
+   3
+  ],
+  "states_explored": 1233,
+  "first_hidden": {
+   "cycle": 3,
+   "note": "t=3 vI=1 vD=1 lat{('D', 2): 1, ('I', 1): 1} A=done(0,0)rdy(False,1) B=done(0,0)rdy(True,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "first_visible": {
+   "cycle": 4,
+   "note": "t=4 vI=1 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(True,0)rdy(False,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "latency_late",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 20,
+  "first_hidden": null,
+  "first_visible": {
+   "cycle": 4,
+   "note": "t=4 vI=0 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(False,False)rdy(False,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "done_swapped_ports",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 20,
+  "first_hidden": null,
+  "first_visible": {
+   "cycle": 4,
+   "note": "t=4 vI=0 vD=1 lat{} A=done(False,1)rdy(False,False) B=done(1,False)rdy(False,False)",
+   "valid_history": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "correct",
+  "depth": 16,
+  "lats": [
+   3
+  ],
+  "states_explored": 144,
+  "first_hidden": null,
+  "first_visible": null,
+  "hidden_only_possible": false
+ },
+ {
+  "kindA": "correct",
+  "kindB": "correct",
+  "depth": 16,
+  "lats": [
+   1,
+   2,
+   3
+  ],
+  "states_explored": 308,
+  "first_hidden": null,
+  "first_visible": null,
+  "hidden_only_possible": false
+ }
+]

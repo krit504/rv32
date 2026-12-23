@@ -1,0 +1,102 @@
+{
+ "id": "G_icache_L85_ADD_SUB",
+ "site": {
+  "id": "G_icache_L85_ADD_SUB",
+  "file": "icache.sv",
+  "line": 85,
+  "op": "ADD_SUB",
+  "old": "if (state == LOOKUP) cnt_lookup <= cnt_lookup + 1;",
+  "new": "if (state == LOOKUP) cnt_lookup <= cnt_lookup - 1;"
+ },
+ "experiments": [
+  {
+   "title": "default config",
+   "params": {
+    "CACHES": 1,
+    "LAT": 3
+   },
+   "runs": [
+    {
+     "program": "store_a",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_lookup"
+     ],
+     "first_act_ps": 35000,
+     "outside_module_diffs": 3,
+     "observed": {
+      "TRACE": [
+       "tb_spec.dut.g_dcache.u_caches.ic_cnt_lookup",
+       "tb_spec.dut.ic_cnt_lookup"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=45 bypass_stores=0 wb_before_store=0 backpressure=5 tr=45"
+      ],
+      "arch": [
+       "ARCH reghash=baca96b7 memhash=70ac7825"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=45 bypass_stores=0 wb_before_store=0 backpressure=5 tr=45"
+      ],
+      "arch": [
+       "ARCH reghash=baca96b7 memhash=70ac7825"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    },
+    {
+     "program": "halt_after_loads",
+     "activated": true,
+     "act_signals": [
+      "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_lookup"
+     ],
+     "first_act_ps": 35000,
+     "outside_module_diffs": 3,
+     "observed": {
+      "TRACE": [
+       "tb_spec.dut.g_dcache.u_caches.ic_cnt_lookup",
+       "tb_spec.dut.ic_cnt_lookup"
+      ]
+     },
+     "arch_equal": true,
+     "summary_equal": true,
+     "baseline": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=2 bypass_stores=0 wb_before_store=0 backpressure=0 tr=2"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [],
+      "timeout": false
+     },
+     "mutant": {
+      "summary": [
+       "SPEC_SUMMARY halt_fails=0 dstore_fails=0 port_fails=0 iccnt_fails=0 halted=1 req=2 bypass_stores=0 wb_before_store=0 backpressure=0 tr=2"
+      ],
+      "arch": [
+       "ARCH reghash=96b95204 memhash=c5ac9bad"
+      ],
+      "specfail": [],
+      "timeout": false
+     }
+    }
+   ],
+   "activated": 2,
+   "observed": 2,
+   "arch_differs": 0,
+   "summary_differs": 0,
+   "checker_fails": 0,
+   "runs_n": 2
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "baseline": {
+  "monotonic_nondecreasing": true,
+  "first_decrease_index": null,
+  "cycles_state_LOOKUP_counted_from_waveform": 93,
+  "exported_ic_cnt_lookup_final": 90,
+  "equal_without_alignment (offset of 3 in the BASELINE: relation NOT established, only monotonicity is)": false
+ },
+ "mutant": {
+  "monotonic_nondecreasing": false,
+  "first_decrease_index": 2,
+  "cycles_state_LOOKUP_counted_from_waveform": 93,
+  "exported_ic_cnt_lookup_final": 4294967206,
+  "equal_without_alignment (offset of 3 in the BASELINE: relation NOT established, only monotonicity is)": false
+ }
+}

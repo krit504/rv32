@@ -1,0 +1,1294 @@
+{
+ "id": "F_mem_model_L80_LOG_and_or",
+ "site": {
+  "id": "F_mem_model_L80_LOG_and_or",
+  "file": "mem_model.sv",
+  "line": 80,
+  "op": "LOG_and_or",
+  "old": "assign d_done = done_now && sel_d;",
+  "new": "assign d_done = done_now || sel_d;"
+ },
+ "runs": [
+  {
+   "program": "store_a",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=d6a2c3db memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata",
+    "tb_spec.dut.g_dcache.u_mem.d_we",
+    "tb_spec.dut.g_dcache.u_mem.d_valid"
+   ],
+   "activation_cycles_proxy": 58,
+   "propagated_outside_module": 586,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      1615000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      1615000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      1615000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      1615000,
+      2
+     ],
+     "tb_spec.mmio_wdata": [
+      315000,
+      18
+     ],
+     "tb_spec.mon.mmio_wdata": [
+      315000,
+      18
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[0].cnt_n": [
+      1395000,
+      4
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_cnt_rab": [
+      1405000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_refill_after_bypass": [
+      1405000,
+      1
+     ],
+     "tb_spec.dut.dc_cnt_rab": [
+      1405000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_valid": [
+      305000,
+      52
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_valid": [
+      305000,
+      52
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 21,
+     "while_done_high": 5,
+     "while_READ_done_high (the only cycle where rdata is defined)": 3
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 22,
+     "while_done_high": 11,
+     "while_READ_done_high (the only cycle where rdata is defined)": 11
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=3 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=10 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=18 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=c71bdcf5 memhash=6cf7ead9"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata"
+   ],
+   "activation_cycles_proxy": 112,
+   "propagated_outside_module": 588,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      1815000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      1815000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      1815000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      1815000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      235000,
+      43
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      235000,
+      49
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[2].cnt_n": [
+      1105000,
+      18
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_cnt_rab": [
+      1605000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_refill_after_bypass": [
+      1605000,
+      1
+     ],
+     "tb_spec.dut.dc_cnt_rab": [
+      1605000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.aw_kind_w": [
+      225000,
+      12
+     ],
+     "tb_spec.dut.dc_aw_kind": [
+      225000,
+      12
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 20,
+     "while_done_high": 3,
+     "while_READ_done_high (the only cycle where rdata is defined)": 3
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 21,
+     "while_done_high": 11,
+     "while_READ_done_high (the only cycle where rdata is defined)": 11
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=5 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=14 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=21 D H2 done 1 cycles after acceptance, documented 3..3"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=628eb2e0 memhash=168e8de5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata"
+   ],
+   "activation_cycles_proxy": 171,
+   "propagated_outside_module": 588,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      2115000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      2115000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      2115000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      2115000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      265000,
+      43
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      265000,
+      53
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_write_guard.g_cnt.g_c[2].cnt_n": [
+      1265000,
+      18
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_cnt_rab": [
+      1855000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_refill_after_bypass": [
+      1855000,
+      1
+     ],
+     "tb_spec.dut.dc_cnt_rab": [
+      1855000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.aw_kind_w": [
+      255000,
+      12
+     ],
+     "tb_spec.dut.dc_aw_kind": [
+      255000,
+      12
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 20,
+     "while_done_high": 4,
+     "while_READ_done_high (the only cycle where rdata is defined)": 3
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 21,
+     "while_done_high": 11,
+     "while_READ_done_high (the only cycle where rdata is defined)": 11
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=8 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=25 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=3aeb2379 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata",
+    "tb_spec.dut.g_dcache.u_mem.d_we",
+    "tb_spec.dut.g_dcache.u_mem.d_valid"
+   ],
+   "activation_cycles_proxy": 37,
+   "propagated_outside_module": 582,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      1235000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      1235000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      1235000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      1235000,
+      2
+     ],
+     "tb_spec.mmio_wdata": [
+      315000,
+      14
+     ],
+     "tb_spec.mon.mmio_wdata": [
+      315000,
+      14
+     ]
+    },
+    "TRACE": {
+     "tb_spec.g_ds.dchk.tr_valid": [
+      305000,
+      38
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_valid": [
+      305000,
+      38
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_valid": [
+      305000,
+      38
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_valid_w": [
+      305000,
+      38
+     ],
+     "tb_spec.dc_tr_valid": [
+      305000,
+      38
+     ],
+     "tb_spec.dut.dc_tr_valid": [
+      305000,
+      38
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 16,
+     "while_done_high": 4,
+     "while_READ_done_high (the only cycle where rdata is defined)": 2
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 14,
+     "while_done_high": 7,
+     "while_READ_done_high (the only cycle where rdata is defined)": 7
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=3 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=10 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=18 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=67e5f422 memhash=c7c6bf7b"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata"
+   ],
+   "activation_cycles_proxy": 75,
+   "propagated_outside_module": 584,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      1415000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      1415000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      1415000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      1415000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      235000,
+      29
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      235000,
+      41
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_wb": [
+      1105000,
+      1
+     ],
+     "tb_spec.dut.dc_cnt_wb": [
+      1105000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_cnt_wb": [
+      1105000,
+      1
+     ],
+     "tb_spec.dc_aw_valid": [
+      225000,
+      13
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_aw_valid": [
+      225000,
+      13
+     ],
+     "tb_spec.dut.g_dcache.u_caches.aw_valid_w": [
+      225000,
+      13
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 15,
+     "while_done_high": 3,
+     "while_READ_done_high (the only cycle where rdata is defined)": 2
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 14,
+     "while_done_high": 7,
+     "while_READ_done_high (the only cycle where rdata is defined)": 7
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=5 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=14 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=21 D H2 done 1 cycles after acceptance, documented 3..3"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": false,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=87f6df79 memhash=76aa827b"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.d_be",
+    "tb_spec.dut.g_dcache.u_mem.d_wdata"
+   ],
+   "activation_cycles_proxy": 110,
+   "propagated_outside_module": 584,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_done",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.mmio_we": [
+      1735000,
+      2
+     ],
+     "tb_spec.dut.mmio_we": [
+      1735000,
+      2
+     ],
+     "tb_spec.mon.mmio_we": [
+      1735000,
+      2
+     ],
+     "tb_spec.hchk.mmio_we": [
+      1735000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      265000,
+      33
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      265000,
+      44
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.dc_refill_cnt": [
+      1105000,
+      5
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_refill_cnt": [
+      1105000,
+      5
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_fill": [
+      1105000,
+      5
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_cnt_rab": [
+      1125000,
+      3
+     ],
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.cnt_refill_after_bypass": [
+      1125000,
+      3
+     ],
+     "tb_spec.dut.dc_cnt_rab": [
+      1125000,
+      3
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 15,
+     "while_done_high": 4,
+     "while_READ_done_high (the only cycle where rdata is defined)": 2
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 13,
+     "while_done_high": 7,
+     "while_READ_done_high (the only cycle where rdata is defined)": 7
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=8 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=25 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done"
+   ],
+   "activation_cycles_proxy": 5,
+   "propagated_outside_module": 12,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      4
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      4
+     ],
+     "tb_spec.dut.dc_mem_done": [
+      5000,
+      5
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_done": [
+      5000,
+      5
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=3 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=10 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.i_ready",
+    "tb_spec.dut.g_dcache.u_mem.take_i"
+   ],
+   "activation_cycles_proxy": 6,
+   "propagated_outside_module": 451,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      225000,
+      1
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      225000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_valid": [
+      225000,
+      1
+     ],
+     "tb_spec.hchk.mmio_wdata": [
+      235000,
+      4
+     ],
+     "tb_spec.mmio_wdata": [
+      235000,
+      4
+     ],
+     "tb_spec.mon.mmio_wdata": [
+      235000,
+      4
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.aw_kind": [
+      215000,
+      2
+     ],
+     "tb_spec.g_ds.dchk.aw_valid": [
+      215000,
+      2
+     ],
+     "tb_spec.dc_aw_valid": [
+      215000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_aw_valid": [
+      215000,
+      2
+     ],
+     "tb_spec.dut.dc_aw_valid": [
+      215000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.aw_kind_w": [
+      215000,
+      2
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 2,
+     "while_done_high": 1,
+     "while_READ_done_high (the only cycle where rdata is defined)": 1
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=5 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=14 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=20 D H2 done 1 cycles after acceptance, documented 3..3"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done",
+    "tb_spec.dut.g_dcache.u_mem.d_valid",
+    "tb_spec.dut.g_dcache.u_mem.d_addr",
+    "tb_spec.dut.g_dcache.u_mem.i_valid",
+    "tb_spec.dut.g_dcache.u_mem.i_addr"
+   ],
+   "activation_cycles_proxy": 10,
+   "propagated_outside_module": 452,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.g_dcache.u_caches.d_rdata": [
+      255000,
+      1
+     ],
+     "tb_spec.dut.dc_mem_valid": [
+      255000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_valid": [
+      255000,
+      1
+     ],
+     "tb_spec.hchk.mmio_wdata": [
+      265000,
+      4
+     ],
+     "tb_spec.mmio_wdata": [
+      265000,
+      4
+     ],
+     "tb_spec.mon.mmio_wdata": [
+      265000,
+      4
+     ]
+    },
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.u_dcache.aw_kind": [
+      245000,
+      2
+     ],
+     "tb_spec.g_ds.dchk.aw_valid": [
+      245000,
+      2
+     ],
+     "tb_spec.dc_aw_valid": [
+      245000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_aw_valid": [
+      245000,
+      2
+     ],
+     "tb_spec.dut.dc_aw_valid": [
+      245000,
+      2
+     ],
+     "tb_spec.dut.g_dcache.u_caches.aw_kind_w": [
+      245000,
+      2
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 4,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    },
+    "tb_spec.dut.ic_mem_rdata": {
+     "differing_timestamps": 2,
+     "while_done_high": 1,
+     "while_READ_done_high (the only cycle where rdata is defined)": 1
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=8 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=24 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done"
+   ],
+   "activation_cycles_proxy": 7,
+   "propagated_outside_module": 12,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.dc_mem_done": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_done": [
+      5000,
+      7
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 7,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=3 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=10 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done"
+   ],
+   "activation_cycles_proxy": 7,
+   "propagated_outside_module": 12,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.dc_mem_done": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      7
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_done": [
+      5000,
+      7
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 7,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=5 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=14 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=23 D H2 done without an accepted request"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_mem.d_rdata",
+    "tb_spec.dut.g_dcache.u_mem.d_done"
+   ],
+   "activation_cycles_proxy": 6,
+   "propagated_outside_module": 12,
+   "propagated_examples": [
+    "tb_spec.g_ds.dchk.m_done",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_rdata",
+    "tb_spec.dut.dc_mem_rdata",
+    "tb_spec.dut.dc_mem_done",
+    "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata",
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.mem_done"
+   ],
+   "observed": {
+    "IFACE": {
+     "tb_spec.dut.dc_mem_rdata": [
+      5000,
+      6
+     ],
+     "tb_spec.dut.dc_mem_done": [
+      5000,
+      6
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_rdata": [
+      5000,
+      6
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_mem_done": [
+      5000,
+      6
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {
+    "tb_spec.dut.dc_mem_rdata": {
+     "differing_timestamps": 6,
+     "while_done_high": 0,
+     "while_READ_done_high (the only cycle where rdata is defined)": 0
+    }
+   },
+   "mutant_specfail": [
+    "SPECFAIL memport cycle=8 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=17 D H2 done without an accepted request",
+    "SPECFAIL memport cycle=28 D H2 done without an accepted request"
+   ]
+  }
+ ],
+ "waveforms": [
+  "F_mem_model_L80_LOG_and_or_baseline_store_a_c1l1.vcd.gz",
+  "F_mem_model_L80_LOG_and_or_mutant_store_a_c1l1.vcd.gz"
+ ],
+ "consumers": {
+  "aw_kind": [
+   "analysis/eval_matrix.py",
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv"
+  ],
+  "aw_kind_w": [
+   "rtl/cache_system.sv"
+  ],
+  "aw_valid": [
+   "analysis/eval_matrix.py",
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv"
+  ],
+  "aw_valid_w": [
+   "rtl/cache_system.sv"
+  ],
+  "cnt_fill": [
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv"
+  ],
+  "cnt_n": [
+   "rtl/write_guard.sv",
+   "tests/guard_mutants.py"
+  ],
+  "cnt_refill_after_bypass": [
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tests/mutants/dcache_mutants.py"
+  ],
+  "cnt_wb": [
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_wear.sv"
+  ],
+  "d_rdata": [
+   "rtl/cache_system.sv",
+   "rtl/core_only.sv",
+   "rtl/mem_model.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_core_only.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_mem_model.sv"
+  ],
+  "dc_aw_kind": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_wear.sv"
+  ],
+  "dc_aw_valid": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_wear.sv"
+  ],
+  "dc_cnt_rab": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_prog.sv",
+   "tb/tb_wear.sv"
+  ],
+  "dc_cnt_wb": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_prog.sv",
+   "tb/tb_wear.sv"
+  ],
+  "dc_mem_done": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv"
+  ],
+  "dc_mem_rdata": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv"
+  ],
+  "dc_mem_valid": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv"
+  ],
+  "dc_refill_cnt": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_arch.sv",
+   "tb/tb_cache_integration.sv",
+   "tb/tb_prog.sv",
+   "tb/tb_random.sv",
+   "tb/tb_wear.sv"
+  ],
+  "dc_tr_valid": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_wear.sv"
+  ],
+  "mmio_wdata": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/sys_monitor.sv",
+   "tb/tb_arch.sv",
+   "tb/tb_core_only.sv",
+   "tb/tb_prog.sv",
+   "tb/tb_random.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv"
+  ],
+  "mmio_we": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/sys_monitor.sv",
+   "tb/tb_arch.sv",
+   "tb/tb_core_only.sv",
+   "tb/tb_prog.sv",
+   "tb/tb_random.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv",
+   "tests/mutants/perf_mutants.py"
+  ],
+  "tr_valid": [
+   "analysis/eval_matrix.py",
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv",
+   "tests/dcache_test.py"
+  ],
+  "tr_valid_w": [
+   "rtl/cache_system.sv"
+  ]
+ },
+ "summary": {
+  "activated_runs": 12,
+  "runs": 12,
+  "propagated_runs": 12,
+  "observed_runs": 12,
+  "new_checker_fail_runs": 12,
+  "baseline_specfail": 0
+ }
+}

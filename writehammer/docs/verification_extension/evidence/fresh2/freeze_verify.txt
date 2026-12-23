@@ -1,0 +1,2 @@
+sha256sum: evidence/fresh2/FREEZE_MANIFEST.sha256: No such file or directory
+FREEZE VIOLATED

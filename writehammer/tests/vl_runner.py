@@ -18,6 +18,7 @@ import subprocess
 import time
 from paths import CORE_RTL, TB, work_dir
 from prog_runner import parse_output
+from vl_tb import run_exe
 
 MEMW = 65536
 
@@ -53,7 +54,7 @@ def run_image_vl(hex_path, caches=0, lat=2, fwd=1, name="img", maxcyc=50_000_000
     run_dir = work_dir(f"vlrun/{name}_c{caches}_l{lat}_f{fwd}")
     shutil.copy(hex_path, os.path.join(run_dir, "program.hex"))
     t0 = time.time()
-    out = subprocess.run([exe], cwd=run_dir, capture_output=True, text=True).stdout
+    out = run_exe(exe, run_dir).stdout
     r = parse_output(out)
     r["wall_s"] = time.time() - t0
     return r

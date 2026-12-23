@@ -1,0 +1,623 @@
+{
+ "id": "F_icache_L93_INC_1_2",
+ "site": {
+  "id": "F_icache_L93_INC_1_2",
+  "file": "icache.sv",
+  "line": 93,
+  "op": "INC_1_2",
+  "old": "cnt_miss <= cnt_miss + 1;",
+  "new": "cnt_miss <= cnt_miss + 2;"
+ },
+ "runs": [
+  {
+   "program": "store_a",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 15,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      1675000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      15
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      15
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=167 C1 ic_cnt_miss=30 but ic_refill_cnt=15 (documented equal)"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 15,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      2595000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      15
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      15
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=259 C1 ic_cnt_miss=30 but ic_refill_cnt=15 (documented equal)"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 15,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      15
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      15
+     ],
+     "tb_spec.ic_cnt_fails": [
+      3575000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=357 C1 ic_cnt_miss=30 but ic_refill_cnt=15 (documented equal)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 11,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      1305000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      11
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      11
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=130 C1 ic_cnt_miss=22 but ic_refill_cnt=11 (documented equal)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 11,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      2025000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      11
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      11
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=202 C1 ic_cnt_miss=22 but ic_refill_cnt=11 (documented equal)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 11,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      2705000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      11
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      11
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=270 C1 ic_cnt_miss=22 but ic_refill_cnt=11 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 3,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.ic_cnt_fails": [
+      325000,
+      1
+     ],
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      3
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      3
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=32 C1 ic_cnt_miss=6 but ic_refill_cnt=3 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 3,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      3
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      3
+     ],
+     "tb_spec.ic_cnt_fails": [
+      405000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=40 C1 ic_cnt_miss=6 but ic_refill_cnt=3 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 3,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      3
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      3
+     ],
+     "tb_spec.ic_cnt_fails": [
+      535000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=53 C1 ic_cnt_miss=6 but ic_refill_cnt=3 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 6,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.ic_cnt_fails": [
+      435000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=43 C1 ic_cnt_miss=12 but ic_refill_cnt=6 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 6,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.ic_cnt_fails": [
+      535000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=53 C1 ic_cnt_miss=12 but ic_refill_cnt=6 (documented equal)"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 35000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_icache.cnt_miss"
+   ],
+   "activation_cycles_proxy": 6,
+   "propagated_outside_module": 4,
+   "propagated_examples": [
+    "tb_spec.dut.ic_cnt_miss",
+    "tb_spec.dut.g_dcache.u_caches.ic_miss_w",
+    "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss",
+    "tb_spec.ic_cnt_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.dut.g_dcache.u_caches.ic_cnt_miss": [
+      35000,
+      6
+     ],
+     "tb_spec.ic_cnt_fails": [
+      645000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL iccnt cycle=64 C1 ic_cnt_miss=12 but ic_refill_cnt=6 (documented equal)"
+   ]
+  }
+ ],
+ "waveforms": [
+  "F_icache_L93_INC_1_2_baseline_store_a_c1l1.vcd.gz",
+  "F_icache_L93_INC_1_2_mutant_store_a_c1l1.vcd.gz"
+ ],
+ "consumers": {
+  "ic_cnt_fails": [],
+  "ic_cnt_miss": [
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_prog.sv"
+  ]
+ },
+ "summary": {
+  "activated_runs": 12,
+  "runs": 12,
+  "propagated_runs": 12,
+  "observed_runs": 12,
+  "new_checker_fail_runs": 12,
+  "baseline_specfail": 0
+ }
+}

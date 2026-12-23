@@ -1,0 +1,475 @@
+{
+ "seed": 20261220,
+ "operators": [
+  "REL_eq_ne",
+  "REL_ne_eq",
+  "LOG_and_or",
+  "LOG_or_and",
+  "BIT_and_or",
+  "BIT_or_and",
+  "CONST_0_1",
+  "CONST_1_0",
+  "INC_1_2",
+  "NEG_if"
+ ],
+ "partitions": {
+  "dev": [
+   "alu.sv",
+   "hazard_unit.sv",
+   "icache.sv",
+   "mem_model.sv",
+   "pc.sv"
+  ],
+  "eval": [
+   "alu_decoder.sv",
+   "main_decoder.sv",
+   "immediate_generator.sv",
+   "control_unit.sv",
+   "f_d_reg.sv",
+   "d_e_reg.sv",
+   "e_m_reg.sv",
+   "m_w_reg.sv",
+   "regfile.sv",
+   "dcache.sv"
+  ]
+ },
+ "N": {
+  "dev": 12,
+  "eval": 36
+ },
+ "rtl_manifest": {
+  ".gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "alu.sv": "d6999acc3f18f773ba968d86b27de427f87978d6a3cd3c4b67cee7b07bfc10d0",
+  "alu_decoder.sv": "52d41c4903e8210f0c9c7876954bf4f6896955cee926d13b52c0bf0d5b7bb101",
+  "cache_system.sv": "81d0c61a22764143903446c961b56148af7613048f275e339b65eff0b827cb2a",
+  "control_unit.sv": "d4ad416aeff80c66a83f5a8a341046a382d8762efed0c662e143ac73dcbce37c",
+  "core_only.sv": "18b617f175bec53b3ee865f8c744ca854aec2cf4b035ce16a5fe46e6dc58675e",
+  "d_e_reg.sv": "817f1113e7af3ff0d3ed715c19dddcf00547424ef203417126cb9fb40b59491d",
+  "dcache.sv": "03c2a0949c5b73651f148bc693c311d26d939458419513d9e8600a49d33fb6c7",
+  "dmem.sv": "70562fe1bb1f012766f890055e3790296ea3a3e7fd29bfc900f471db8053c941",
+  "e_m_reg.sv": "162f8b64a2a3d1dbbd04ff9bb67d799fd39c3c294d4220aca58c71cefc58753b",
+  "f_d_reg.sv": "ded3753871933bb15098b1bbd55cfa963a9e9fbd7251b473898d445a7c42aaf9",
+  "hazard_unit.sv": "e1d06c403688950f6847216799b1ec12fa6aecb726c2dd9a7086470970c96ffb",
+  "icache.sv": "1d9d728822dedd6772b89e05b50ec06a1e1f98a4ebb8003e277f480e829f575a",
+  "imem.sv": "bf49a68f47a5b3d4632043105008b4351aab4677206c48c688d9569c5d91bd40",
+  "immediate_generator.sv": "22cd6e776594634a7394d04312a7fc5b8723b20ec073976fc712b877dd3cd016",
+  "m_w_reg.sv": "226ea4d17d24535f072c16ee3c5645ea20d818272dcdfeaf3c779bddcd5c7918",
+  "main_decoder.sv": "6b60e9e75912f7dd10ffe779402a7e5afc4c77b20c1fda06d5eea8501f0dbb99",
+  "mem_model.sv": "88bd3c39614f5d550e3763886986045256fd3422769ff5036f5d1df6d8442753",
+  "pc.sv": "1e9b04b766b5679fbbc1827a2f88e4f93941c9a30bd56ec9f0eb13a314bb50e9",
+  "regfile.sv": "05270eac28ddc450502f4a528e843ec0ee428f165a51c3bdca7e51ca5427905a",
+  "rv32_top_pipelined.sv": "2d0360ae6c0589f575b9dd06df4958eff61dd986350b5a1e24e25921fb582ea3",
+  "write_guard.sv": "2228e6588ef9420ed12a26f045f15531ecc0c6f74dcd99abb23bffc0f29932ee"
+ },
+ "dev": {
+  "eligible_per_module": {
+   "alu.sv": 0,
+   "hazard_unit.sv": 29,
+   "icache.sv": 20,
+   "mem_model.sv": 22,
+   "pc.sv": 0
+  },
+  "selected": [
+   {
+    "id": "F_hazard_unit_L56_LOG_or_and",
+    "file": "hazard_unit.sv",
+    "line": 56,
+    "op": "LOG_or_and",
+    "old": "assign lwStall   = ((Rs1D == RdE) || (Rs2D == RdE)) && RegWriteE && (ResultSrcE == 2'b01) && (RdE != 5'd0);",
+    "new": "assign lwStall   = ((Rs1D == RdE) && (Rs2D == RdE)) && RegWriteE && (ResultSrcE == 2'b01) && (RdE != 5'd0);"
+   },
+   {
+    "id": "F_icache_L89_NEG_if",
+    "file": "icache.sv",
+    "line": 89,
+    "op": "NEG_if",
+    "old": "if (~hit) begin",
+    "new": "if (!(~hit)) begin"
+   },
+   {
+    "id": "F_mem_model_L80_LOG_and_or",
+    "file": "mem_model.sv",
+    "line": 80,
+    "op": "LOG_and_or",
+    "old": "assign d_done = done_now && sel_d;",
+    "new": "assign d_done = done_now || sel_d;"
+   },
+   {
+    "id": "F_hazard_unit_L56_REL_ne_eq",
+    "file": "hazard_unit.sv",
+    "line": 56,
+    "op": "REL_ne_eq",
+    "old": "assign lwStall   = ((Rs1D == RdE) || (Rs2D == RdE)) && RegWriteE && (ResultSrcE == 2'b01) && (RdE != 5'd0);",
+    "new": "assign lwStall   = ((Rs1D == RdE) || (Rs2D == RdE)) && RegWriteE && (ResultSrcE == 2'b01) && (RdE == 5'd0);"
+   },
+   {
+    "id": "F_icache_L98_NEG_if",
+    "file": "icache.sv",
+    "line": 98,
+    "op": "NEG_if",
+    "old": "if (mem_done) begin",
+    "new": "if (!(mem_done)) begin"
+   },
+   {
+    "id": "F_mem_model_L83_LOG_and_or",
+    "file": "mem_model.sv",
+    "line": 83,
+    "op": "LOG_and_or",
+    "old": "wire take_d = (state == IDLE) && d_valid;",
+    "new": "wire take_d = (state == IDLE) || d_valid;"
+   },
+   {
+    "id": "F_hazard_unit_L61_LOG_or_and",
+    "file": "hazard_unit.sv",
+    "line": 61,
+    "op": "LOG_or_and",
+    "old": "assign depStall  = ((RegWriteE && (RdE != 5'd0) && ((Rs1D == RdE) || (Rs2D == RdE))) ||",
+    "new": "assign depStall  = ((RegWriteE && (RdE != 5'd0) && ((Rs1D == RdE) && (Rs2D == RdE))) ||"
+   },
+   {
+    "id": "F_icache_L93_INC_1_2",
+    "file": "icache.sv",
+    "line": 93,
+    "op": "INC_1_2",
+    "old": "cnt_miss <= cnt_miss + 1;",
+    "new": "cnt_miss <= cnt_miss + 2;"
+   },
+   {
+    "id": "F_mem_model_L94_LOG_and_or",
+    "file": "mem_model.sv",
+    "line": 94,
+    "op": "LOG_and_or",
+    "old": "assign d_rdata = (d_done && !we_q) ? line : '0;",
+    "new": "assign d_rdata = (d_done || !we_q) ? line : '0;"
+   },
+   {
+    "id": "F_hazard_unit_L41_LOG_and_or",
+    "file": "hazard_unit.sv",
+    "line": 41,
+    "op": "LOG_and_or",
+    "old": "((Rs1E == RdW) && RegWriteW && (RdW != 5'd0)) ? 2'b01 :",
+    "new": "((Rs1E == RdW) || RegWriteW && (RdW != 5'd0)) ? 2'b01 :"
+   },
+   {
+    "id": "F_icache_L73_CONST_0_1",
+    "file": "icache.sv",
+    "line": 73,
+    "op": "CONST_0_1",
+    "old": "mem_addr  = {miss_tag, miss_index, {OFFSET_BITS{1'b0}}};",
+    "new": "mem_addr  = {miss_tag, miss_index, {OFFSET_BITS{1'b1}}};"
+   },
+   {
+    "id": "F_mem_model_L79_LOG_and_or",
+    "file": "mem_model.sv",
+    "line": 79,
+    "op": "LOG_and_or",
+    "old": "assign i_done = done_now && !sel_d;",
+    "new": "assign i_done = done_now || !sel_d;"
+   }
+  ]
+ },
+ "eval": {
+  "eligible_per_module": {
+   "alu_decoder.sv": 9,
+   "main_decoder.sv": 23,
+   "immediate_generator.sv": 0,
+   "control_unit.sv": 0,
+   "f_d_reg.sv": 0,
+   "d_e_reg.sv": 3,
+   "e_m_reg.sv": 0,
+   "m_w_reg.sv": 0,
+   "regfile.sv": 2,
+   "dcache.sv": 64
+  },
+  "selected": [
+   {
+    "id": "F_alu_decoder_L68_NEG_if",
+    "file": "alu_decoder.sv",
+    "line": 68,
+    "op": "NEG_if",
+    "old": "else if (funct3 == 3'b111) begin",
+    "new": "else if (!(funct3 == 3'b111)) begin"
+   },
+   {
+    "id": "F_main_decoder_L94_NEG_if",
+    "file": "main_decoder.sv",
+    "line": 94,
+    "op": "NEG_if",
+    "old": "else if (op == 7'b0110111) begin",
+    "new": "else if (!(op == 7'b0110111)) begin"
+   },
+   {
+    "id": "F_d_e_reg_L43_NEG_if",
+    "file": "d_e_reg.sv",
+    "line": 43,
+    "op": "NEG_if",
+    "old": "if (!rst_n) begin",
+    "new": "if (!(!rst_n)) begin"
+   },
+   {
+    "id": "F_regfile_L19_REL_ne_eq",
+    "file": "regfile.sv",
+    "line": 19,
+    "op": "REL_ne_eq",
+    "old": "else if(WE3 && A3 != 5'd0) begin",
+    "new": "else if(WE3 && A3 == 5'd0) begin"
+   },
+   {
+    "id": "F_dcache_L232_LOG_and_or",
+    "file": "dcache.sv",
+    "line": 232,
+    "op": "LOG_and_or",
+    "old": "end else if (we && !hit) begin",
+    "new": "end else if (we || !hit) begin"
+   },
+   {
+    "id": "F_alu_decoder_L51_NEG_if",
+    "file": "alu_decoder.sv",
+    "line": 51,
+    "op": "NEG_if",
+    "old": "else if (funct3 == 3'b011) begin",
+    "new": "else if (!(funct3 == 3'b011)) begin"
+   },
+   {
+    "id": "F_main_decoder_L120_CONST_0_1",
+    "file": "main_decoder.sv",
+    "line": 120,
+    "op": "CONST_0_1",
+    "old": "MemWrite  = 1'b0;",
+    "new": "MemWrite  = 1'b1;"
+   },
+   {
+    "id": "F_d_e_reg_L49_NEG_if",
+    "file": "d_e_reg.sv",
+    "line": 49,
+    "op": "NEG_if",
+    "old": "else if (StallE) begin",
+    "new": "else if (!(StallE)) begin"
+   },
+   {
+    "id": "F_regfile_L19_LOG_and_or",
+    "file": "regfile.sv",
+    "line": 19,
+    "op": "LOG_and_or",
+    "old": "else if(WE3 && A3 != 5'd0) begin",
+    "new": "else if(WE3 || A3 != 5'd0) begin"
+   },
+   {
+    "id": "F_dcache_L160_CONST_1_0",
+    "file": "dcache.sv",
+    "line": 160,
+    "op": "CONST_1_0",
+    "old": "mem_wdata = data[index]; mem_be = {LINE_BYTES{1'b1}};",
+    "new": "mem_wdata = data[index]; mem_be = {LINE_BYTES{1'b0}};"
+   },
+   {
+    "id": "F_alu_decoder_L48_NEG_if",
+    "file": "alu_decoder.sv",
+    "line": 48,
+    "op": "NEG_if",
+    "old": "else if (funct3 == 3'b010) begin",
+    "new": "else if (!(funct3 == 3'b010)) begin"
+   },
+   {
+    "id": "F_main_decoder_L61_NEG_if",
+    "file": "main_decoder.sv",
+    "line": 61,
+    "op": "NEG_if",
+    "old": "else if (op == 7'b0010011) begin",
+    "new": "else if (!(op == 7'b0010011)) begin"
+   },
+   {
+    "id": "F_d_e_reg_L52_NEG_if",
+    "file": "d_e_reg.sv",
+    "line": 52,
+    "op": "NEG_if",
+    "old": "else if (FlushE) begin",
+    "new": "else if (!(FlushE)) begin"
+   },
+   {
+    "id": "F_dcache_L195_LOG_or_and",
+    "file": "dcache.sv",
+    "line": 195,
+    "op": "LOG_or_and",
+    "old": "assign aw_valid = store_hit_write || fill_write;",
+    "new": "assign aw_valid = store_hit_write && fill_write;"
+   },
+   {
+    "id": "F_alu_decoder_L38_NEG_if",
+    "file": "alu_decoder.sv",
+    "line": 38,
+    "op": "NEG_if",
+    "old": "if ({op5, funct7_5} != 2'b11) begin",
+    "new": "if (!({op5, funct7_5} != 2'b11)) begin"
+   },
+   {
+    "id": "F_main_decoder_L83_NEG_if",
+    "file": "main_decoder.sv",
+    "line": 83,
+    "op": "NEG_if",
+    "old": "else if (op == 7'b1100111) begin",
+    "new": "else if (!(op == 7'b1100111)) begin"
+   },
+   {
+    "id": "F_dcache_L212_NEG_if",
+    "file": "dcache.sv",
+    "line": 212,
+    "op": "NEG_if",
+    "old": "if (we && bypass)        cnt_bypass <= cnt_bypass + 1;",
+    "new": "if (!(we && bypass))        cnt_bypass <= cnt_bypass + 1;"
+   },
+   {
+    "id": "F_alu_decoder_L51_REL_eq_ne",
+    "file": "alu_decoder.sv",
+    "line": 51,
+    "op": "REL_eq_ne",
+    "old": "else if (funct3 == 3'b011) begin",
+    "new": "else if (funct3 != 3'b011) begin"
+   },
+   {
+    "id": "F_main_decoder_L28_NEG_if",
+    "file": "main_decoder.sv",
+    "line": 28,
+    "op": "NEG_if",
+    "old": "else if (op == 7'b0100011) begin",
+    "new": "else if (!(op == 7'b0100011)) begin"
+   },
+   {
+    "id": "F_dcache_L238_CONST_1_0",
+    "file": "dcache.sv",
+    "line": 238,
+    "op": "CONST_1_0",
+    "old": "dirty[index] <= 1'b1;",
+    "new": "dirty[index] <= 1'b0;"
+   },
+   {
+    "id": "F_alu_decoder_L38_REL_ne_eq",
+    "file": "alu_decoder.sv",
+    "line": 38,
+    "op": "REL_ne_eq",
+    "old": "if ({op5, funct7_5} != 2'b11) begin",
+    "new": "if ({op5, funct7_5} == 2'b11) begin"
+   },
+   {
+    "id": "F_main_decoder_L72_REL_eq_ne",
+    "file": "main_decoder.sv",
+    "line": 72,
+    "op": "REL_eq_ne",
+    "old": "else if (op == 7'b1101111) begin",
+    "new": "else if (op != 7'b1101111) begin"
+   },
+   {
+    "id": "F_dcache_L254_CONST_1_0",
+    "file": "dcache.sv",
+    "line": 254,
+    "op": "CONST_1_0",
+    "old": "valid[index] <= 1'b1; dirty[index] <= 1'b0;",
+    "new": "valid[index] <= 1'b0; dirty[index] <= 1'b0;"
+   },
+   {
+    "id": "F_alu_decoder_L68_REL_eq_ne",
+    "file": "alu_decoder.sv",
+    "line": 68,
+    "op": "REL_eq_ne",
+    "old": "else if (funct3 == 3'b111) begin",
+    "new": "else if (funct3 != 3'b111) begin"
+   },
+   {
+    "id": "F_main_decoder_L114_CONST_1_0",
+    "file": "main_decoder.sv",
+    "line": 114,
+    "op": "CONST_1_0",
+    "old": "ALUSrcA   = 1'b1;",
+    "new": "ALUSrcA   = 1'b0;"
+   },
+   {
+    "id": "F_dcache_L184_NEG_if",
+    "file": "dcache.sv",
+    "line": 184,
+    "op": "NEG_if",
+    "old": "if (!we)                       tr_size = 3'd4;",
+    "new": "if (!(!we))                       tr_size = 3'd4;"
+   },
+   {
+    "id": "F_alu_decoder_L48_REL_eq_ne",
+    "file": "alu_decoder.sv",
+    "line": 48,
+    "op": "REL_eq_ne",
+    "old": "else if (funct3 == 3'b010) begin",
+    "new": "else if (funct3 != 3'b010) begin"
+   },
+   {
+    "id": "F_main_decoder_L83_REL_eq_ne",
+    "file": "main_decoder.sv",
+    "line": 83,
+    "op": "REL_eq_ne",
+    "old": "else if (op == 7'b1100111) begin",
+    "new": "else if (op != 7'b1100111) begin"
+   },
+   {
+    "id": "F_dcache_L210_INC_1_2",
+    "file": "dcache.sv",
+    "line": 210,
+    "op": "INC_1_2",
+    "old": "cnt_access <= cnt_access + 1;",
+    "new": "cnt_access <= cnt_access + 2;"
+   },
+   {
+    "id": "F_alu_decoder_L58_NEG_if",
+    "file": "alu_decoder.sv",
+    "line": 58,
+    "op": "NEG_if",
+    "old": "if (funct7_5) begin",
+    "new": "if (!(funct7_5)) begin"
+   },
+   {
+    "id": "F_main_decoder_L94_REL_eq_ne",
+    "file": "main_decoder.sv",
+    "line": 94,
+    "op": "REL_eq_ne",
+    "old": "else if (op == 7'b0110111) begin",
+    "new": "else if (op != 7'b0110111) begin"
+   },
+   {
+    "id": "F_dcache_L159_CONST_1_0",
+    "file": "dcache.sv",
+    "line": 159,
+    "op": "CONST_1_0",
+    "old": "mem_valid = 1'b1; mem_we = 1'b1; mem_addr = victim_base;",
+    "new": "mem_valid = 1'b0; mem_we = 1'b1; mem_addr = victim_base;"
+   },
+   {
+    "id": "F_main_decoder_L105_REL_eq_ne",
+    "file": "main_decoder.sv",
+    "line": 105,
+    "op": "REL_eq_ne",
+    "old": "else if (op == 7'b0010111) begin",
+    "new": "else if (op != 7'b0010111) begin"
+   },
+   {
+    "id": "F_dcache_L131_LOG_or_and",
+    "file": "dcache.sv",
+    "line": 131,
+    "op": "LOG_or_and",
+    "old": "assign req = re || we;",
+    "new": "assign req = re && we;"
+   },
+   {
+    "id": "F_main_decoder_L28_REL_eq_ne",
+    "file": "main_decoder.sv",
+    "line": 28,
+    "op": "REL_eq_ne",
+    "old": "else if (op == 7'b0100011) begin",
+    "new": "else if (op != 7'b0100011) begin"
+   },
+   {
+    "id": "F_dcache_L124_LOG_and_or",
+    "file": "dcache.sv",
+    "line": 124,
+    "op": "LOG_and_or",
+    "old": "assign hit   = valid[index] && (tags[index] == tag);",
+    "new": "assign hit   = valid[index] || (tags[index] == tag);"
+   }
+  ]
+ }
+}

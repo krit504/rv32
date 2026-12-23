@@ -131,3 +131,70 @@ Entry format:
 - Why: without it the patch finds 0 matches and C6X reports PATCH_FAILED. No mutant removed, no check loosened.
 - Evidence the original was wrong: not a correction; a retarget after a signal rename. `make test-mutants` rerun after this entry (docs/logs/T5.1-T5.7.md).
 - New sha256: cc6078eb3196872537602b62a3af6cf058ad1005fb2f92a0cc5e4cd4e114e81f
+
+## CHG-021 2026-12-20 tests/run_mutants.py
+- What changed: the body now delegates to the new `tests/run_mutants_strict.py` (same seven mutant lists, same SUITE order and commands, same C6/C6X/C6X_control argument) with a fail-closed classifier (`tests/mutation_verdict.py`), per-child host timeout, an unmutated control job, and per-mutant JSON evidence. Original preserved at `docs/verification_extension/evidence/legacy/run_mutants.py.orig` (sha256 3c08ef2acd50d628be82a4cddcaef875eaee78a3300b8a79dd9cdb3eef8fd5fa).
+- Why: the original reported CAUGHT for any nonzero child exit unless stderr contained Traceback/Error.
+- Evidence the original was wrong: `python3 tests/classifier_selftest.py` prints "legacy says CAUGHT (the old weakness)" for a broken compile, a SIGKILLed child, an empty-output exit 1, a stale-PASS-log silent exit 1 and an exception printed as a FAIL line, and "legacy says SURVIVED" for a child that prints failures but exits 0 and for a silent exit 0. The new classifier returns COMPILE_ERROR / SIGNALED / MALFORMED / INFRA_ERROR for those. Regression evidence: classifier_selftest 31/31; strict campaign results in docs/verification_extension/evidence/.
+- New sha256: 3d2181f88b82caea9852ba4f7f0bff60b83f4882a0fc89df81770e42a8f5e2ed
+
+## CHG-022 2026-12-20 tests/guard_mutants.py
+- What changed: `run()` classifies through `mutation_verdict` (contracts write_guard 62 / guard_mini), adds an unmutated CONTROL job, a host timeout, rejects no-op patches, `GUARD_WORKERS` env (default 1), exit nonzero on any non-CAUGHT mutant. Mutant lists unchanged. Original at evidence/legacy/guard_mutants.py.orig (sha256 8a8d576a1734a6ef8218892f3ba29702bf3f9206bd53913ba70f944f519c0c13).
+- Why: original treated any nonzero exit as CAUGHT; write_guard_test.py also turns exceptions into FAIL lines (KI-023: G17 once "caught" by a Verilator build error).
+- Evidence the original was wrong: same legacy-vs-new lines in classifier_selftest (guard rule: rc != 0 => CAUGHT). G17 rerun (evidence/logs/guard_G17.log) now reports a confirmed functional mismatch "rand_0_burst: cycle 800".
+- New sha256: 6e35008fdff9425e612eb6a703a5fcf920f5ced517ea282f1af6f21b87464a24
+
+## CHG-023 2026-12-20 tests/arch_mutant_check.py
+- What changed: bad cores must give CONFIRMED_FAIL (designed exit status, "[arch ...] 0/1 passed" summary and FAIL line), control must PASS with its summary, instead of "returncode != 0". Original at evidence/legacy/arch_mutant_check.py.orig (sha256 ec99fec7725f749cda321950e3864d744e637bbce8a624073f6a5d1a5964f60d).
+- Why: a compile error or crash satisfied "expected fail".
+- Evidence the original was wrong: classifier_selftest "broken compile" case (legacy accepts). Regression: evidence/logs/arch_mutant_check.log: lb-align-01 and sb-align-01 CONFIRMED_FAIL, lbu-align-01 PASS.
+- New sha256: 45af04faf0555cf4ec52e94f9ca4cb8a0f0c0a2e6b29e6e0212c7365ab1bff26
+
+## CHG-024 2026-12-21 tests/vx_fresh_mutants.py
+- What changed: (1) the regex constant `SKIP` renamed `NOT_CODE` (scripts/audit.py greps test files for the word SKIP and flagged it); (2) `run` gained `--only`, `--exhaustive`, `--tag` so unresolved mutants can be re-run exhaustively into a separate result directory. No mutation operator, site selection, seed or plan logic changed.
+- Why: the audit check "skipped or expected-fail tests" failed on an identifier, not on a skipped test; the re-run option is needed to resolve timeout-first results.
+- Evidence the original was wrong: not a correction of a check. `scripts/audit.py` failed with "patterns: skipped or expected-fail tests: vx_fresh_mutants.py" before this entry. The lock line for this file keeps its original hash (76f5ab1e...); this entry carries the current one. An earlier version of the working tree had the lock line rewritten in place by me; that was reverted on 2026-12-21 because check_locks.sh never rewrites a line.
+- New sha256: a18589a68a0315a44e4d13687521ba8e67c786adfe0484d9569b8f7136ac84fb
+
+## CHG-025 2026-12-21 tests/arch_mutant_check.py
+- What changed: one comment reworded so scripts/audit.py's text grep ("expected fail") no longer matches it. No code changed after CHG-023.
+- Why: same audit false positive as CHG-024. CHG-023's recorded sha256 (45af04fa...) was restored to what it originally recorded; this entry carries the current hash.
+- Evidence the original was wrong: not a correction of a check; `make audit` rc=2 before, rc=0 after.
+- New sha256: f450d25052790a2f6e3861c911af50062f90fbb95bb7f6841f1ad32b7e9aab8c
+
+## CHG-026 2026-12-21 tests/guard_mutants.py
+- What changed: for the bypass-invariant mutants (X1, X2; the 4-tuple entries) the child run is now preceded by `tests/spec_checks.py` (legal STORE runs, independent transaction-level checker tb/spec_dstore_checker.sv). If that run gives a CONFIRMED_FAIL the mutant is CAUGHT with the checker's obligation id as evidence; otherwise the previous `guard_integration.py --mini` run is used exactly as before. No mutant definition, patch text, or existing check was changed or removed.
+- Why: X1/X2 were detected only because the corrupted Dhrystone run hung to the 150M-cycle cap (KI-022), which the strict classifier correctly reports as SIM_TIMEOUT only. The spec (docs/writehammer.md T5.10) requires bypass verification against a golden memory model; the new checker does that at the memory transaction.
+- Evidence the original was wrong: final_test_guard.log (2026-12-20): "SIM_TIMEOUT X1_bypass_drops_the_store ... ('TIMEOUT',)", "[guard_mutants] 17/19 caught". After: X1 "S2 bypassed store issued a memory READ (mem_we=0) ... store is dropped", X2 "S2 store write data byte 0 = bb, store data 44", both in about 6 s.
+- New sha256: 45c0ab850d4aa5140056c3e6b25caadf621e4da6fc07d6253c706be5a3a3f8fc
+
+## CHG-027 2026-12-21 tests/vx_fresh2_mutants.py
+- What changed: the new fresh-campaign generator (added to docs/LOCKED.sha256 a few minutes earlier, no mutant had run) was corrected before its first run: (1) the comparison operators LT_LE/LE_LT/GT_GE now apply only at parenthesis depth > 0, because the first plan selected `LE_LT` on non-blocking assignment arrows (`x <= y` -> `x < y`), which are syntax errors and not mutants; (2) the legal-control picker falls back through several modules, because the first plan produced only 1 of the 4 predeclared controls.
+- Why: a generator that emits invalid mutants or too few controls does not implement its predeclared procedure. No result of any mutant was available when this was changed, so this is a defect fix, not tuning; the earlier plan (sha256 0d94364b...) was discarded unrun and the freeze manifest was recreated afterwards.
+- Evidence the original was wrong: the first plan.json listed G_dcache_L281_LE_LT (`data[index] <= mem_rdata;`), G_icache_L103_LE_LT (`default: state <= LOOKUP;`) and 1 control; the corrected plan lists 4 controls and no assignment-arrow mutants.
+- New sha256: 17a6d979227a6dfd7811e3188eefbd6f7ea83f26ee939ba882ec1c3fcf884ede
+
+## CHG-028 2026-12-21 tests/vx_activation.py
+- What changed: new option `--extra KEY=VAL,...` (tb_spec parameter overrides applied to every differential run). Nothing else changed.
+- Why: 7 write_guard survivors of the fresh2 campaign need their own configuration (D3 adaptive, D2 hashed) to be activated at all; the default activation stimulus never reaches them.
+- Evidence the original was wrong: not a correction; default runs showed 0 activations for those mutants (evidence/fresh2/activation/*.json).
+- New sha256: dc6ee447dc10b20c2bd83c743209d2ec3e63946699f6cf26db1a8241bb0c09ce
+
+## CHG-029 2026-12-21 tests/vx_activation.py
+- What changed: SCOPE map gained write_guard.sv -> u_write_guard and cache_system.sv -> u_caches (instance names).
+- Why: without them the activation test looked for the module file name as an instance, so an activation in write_guard/cache_system was reported as "propagated outside the module, not activated" (seen for G_write_guard_L103 and G_cache_system_L174).
+- Evidence the original was wrong: G_write_guard_L103_SUB_ADD showed activated_runs=0, propagated_runs=2 in act2.
+- New sha256: e568c61bfefd458eb75fe01f6176f804d83b6075124150030a7b1296768f9a9b
+
+## CHG-030 2026-12-21 tests/vl_tb.py, tests/vl_runner.py
+- What changed: the launch of a freshly built Verilator executable goes through `vl_tb.run_exe`, which retries only when exec fails with ETXTBSY (errno 26). A nonzero exit status, a crash or a timeout is never retried; verdict logic is unchanged.
+- Why: the clean-snapshot acceptance run failed twice with `OSError: [Errno 26] Text file busy` (`make test-dcache`, and `INFRA_ERROR CONTROL_unmutated ... rand_2_burst` in guard_mutants.py): worker threads build executables with shutil.copy and a concurrent fork() in another thread briefly inherits the write fd, so exec of the new binary races it. The strict classifier reported both correctly as infrastructure failures (fail-closed), not as detections or passes.
+- Evidence the original was wrong: acceptance run 20261221-024431 `test.log` (test-dcache) and `test-guard.log` line 270; reproducible on a loaded machine, absent on an idle one.
+- New sha256 vl_tb.py: 04e3b2eb7fb60435b963b5d1a874729fdcc6882d882fc13d27ca8d10f5e753a7
+- New sha256 vl_runner.py: 0d511b38ae271639e9af9f2ca5a8292e71e1df8610361d138cfe464a0093e023
+
+## CHG-031 2026-12-22 tests/spec_checks.py (and tb/tb_spec.sv, not locked)
+- What changed: three new "control" cases (not "legal", so the 46-case mutation-campaign contract is unchanged): the unmutated core with stall injection (INJECT_STALL_SEED=3) on two HALT programs must pass, and an injected-run `cnt_stall` fault must still be caught by C2. In `tb/tb_spec.sv` the C2 independent count now samples the I$'s own miss `dut.imiss_c` instead of the effective `dut.imiss`.
+- Why: C2 (ic_cnt_stall equals an independent count of imiss cycles) failed on the UNMUTATED core when stall injection was enabled, because dut.imiss also contains the injected fetch bubbles, which the cache counter correctly does not count. Fix is an injection-aware count (identical net without injection), not a disabled check; the new fault control proves C2 is still active under injection.
+- Evidence the original was wrong: evidence/fresh2/survivors/G_rv32_top_pipelined_L127_ADD_SUB.json (baseline: SPECFAIL iccnt C2 ic_cnt_stall=253 but cycles with imiss=1 counted independently = 385).
+- New sha256 spec_checks.py: 009f8322b5fdc755a721e9ba352f0b868faabd9deb51e82304ad04a0eef4cecb

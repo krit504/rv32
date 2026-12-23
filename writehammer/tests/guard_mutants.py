@@ -11,6 +11,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from paths import ROOT, RTL, TB, work_dir
+import mutation_verdict as V
 
 GUARD = "write_guard.sv"
 # invariant-breaking mutants of the bypass path (spec 0A.D, T5.10): must be caught by the T5.8 check
@@ -42,34 +43,69 @@ MUTANTS = [
 
 
 def run(m):
-    if len(m) == 4:
+    """Fail-closed (CHG-022): CAUGHT only for a CONFIRMED_FAIL child verdict; a compile error, exception text in a
+    FAIL line, signal, host timeout, malformed or empty output is reported as its own unresolved outcome."""
+    if m[0] == "CONTROL_unmutated":
+        name, fname, old, new, test = m[0], None, None, None, ["tests/write_guard_test.py"]
+        contract = V.CONTRACTS["write_guard"]
+    elif len(m) == 4:
         name, fname, old, new = m
         test = ["tests/guard_integration.py", "--mini", "--csv", "/dev/null"]
+        contract = V.CONTRACTS["guard_mini"]
     else:
         name, old, new = m
         fname, test = GUARD, ["tests/write_guard_test.py"]
+        contract = V.CONTRACTS["write_guard"]
     d = work_dir(f"guard_mutants/{name}")
     shutil.rmtree(os.path.join(d, "rtl"), ignore_errors=True)
     shutil.copytree(RTL, os.path.join(d, "rtl"))
-    p = os.path.join(d, "rtl", fname)
-    s = open(p).read()
-    if s.count(old) != 1:
-        return name, "PATCH-ERROR", f"patch text found {s.count(old)} times"
-    open(p, "w").write(s.replace(old, new))
+    if fname:
+        p = os.path.join(d, "rtl", fname)
+        s = open(p).read()
+        if s.count(old) != 1:
+            return name, "PATCH-ERROR", f"patch text found {s.count(old)} times"
+        if s.replace(old, new) == s:
+            return name, "PATCH-ERROR", "patch does not change the source"
+        open(p, "w").write(s.replace(old, new))
     env = dict(os.environ, RTL_DIR=os.path.join(d, "rtl"), WORK_ROOT=os.path.join(d, "work"))
-    r = subprocess.run([sys.executable, os.path.join(ROOT, test[0]), *test[1:]], capture_output=True, text=True, env=env, cwd=ROOT)
-    fails = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
-    if r.returncode == 0:
+    if len(m) == 4:
+        # CHG-026: the bypass-invariant mutants are first run against the independent transaction-level checker
+        # (tests/spec_checks.py legal STORE runs, tb/spec_dstore_checker.sv): a dropped or corrupted bypassed store is
+        # reported at the memory transaction with a specific obligation id instead of through a program hang (KI-022).
+        env1 = dict(env, SPEC_ONLY="legal STORE")
+        res1 = V.run_child([sys.executable, os.path.join(ROOT, "tests", "spec_checks.py")], env1, ROOT,
+                           int(os.environ.get("GUARD_TIMEOUT", "3600")), os.path.join(d, "child_spec.log"))
+        o1, ev1 = V.classify_child(res1, V.Contract("spec_store", V._PT, 16))
+        if o1 == V.CONFIRMED_FAIL:
+            return name, "CAUGHT", ("spec_dstore_checker: " + (ev1.get("first_mismatch") or ""))[:140]
+    res = V.run_child([sys.executable, os.path.join(ROOT, test[0]), *test[1:]], env, ROOT,
+                      int(os.environ.get("GUARD_TIMEOUT", "3600")), os.path.join(d, "child.log"))
+    outcome, ev = V.classify_child(res, contract)
+    info = ev.get("first_mismatch") or ev.get("detail") or ""
+    if name == "CONTROL_unmutated":
+        return name, ("SURVIVED" if outcome == V.PASS else outcome), info
+    if outcome == V.PASS:
         return name, "SURVIVED", ""
-    return name, "CAUGHT", (fails[0][:110] if fails else r.stderr[-110:])
+    if outcome == V.CONFIRMED_FAIL:
+        return name, "CAUGHT", info[:110]
+    return name, outcome, info[:110]
 
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        res = list(ex.map(run, BYPASS_MUTANTS if "--bypass-only" in sys.argv else MUTANTS + BYPASS_MUTANTS))
+    muts = BYPASS_MUTANTS if "--bypass-only" in sys.argv else MUTANTS + BYPASS_MUTANTS
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if only:
+        muts = [m for m in muts if m[0] in only]
+    elif "--bypass-only" not in sys.argv:
+        muts = [("CONTROL_unmutated",)] + muts
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("GUARD_WORKERS", "1"))) as ex:
+        res = list(ex.map(run, muts))
     bad = 0
     for name, st, why in res:
+        good = (st == "SURVIVED") if name == "CONTROL_unmutated" else (st == "CAUGHT")
         print(f"{st:11s} {name}  {why}")
-        bad += st != "CAUGHT"
-    print(f"[guard_mutants] {len(res) - bad}/{len(res)} caught")
+        bad += not good
+    n_mut = [r for r in res if r[0] != "CONTROL_unmutated"]
+    print(f"[guard_mutants] {sum(r[1] == 'CAUGHT' for r in n_mut)}/{len(n_mut)} caught"
+          + ("" if not bad else f"; {bad} unresolved or wrong outcome (not counted as caught)"))
     sys.exit(1 if bad else 0)

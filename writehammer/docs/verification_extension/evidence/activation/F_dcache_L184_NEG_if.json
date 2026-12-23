@@ -1,0 +1,760 @@
+{
+ "id": "F_dcache_L184_NEG_if",
+ "site": {
+  "id": "F_dcache_L184_NEG_if",
+  "file": "dcache.sv",
+  "line": 184,
+  "op": "NEG_if",
+  "old": "if (!we)                       tr_size = 3'd4;",
+  "new": "if (!(!we))                       tr_size = 3'd4;"
+ },
+ "runs": [
+  {
+   "program": "store_a",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 25,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      25
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=24 T2 tr_size=4 but byte enables 0011 give 2 (addr 00001000)",
+    "SPECFAIL dstore cycle=25 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001006)",
+    "SPECFAIL dstore cycle=30 T2 tr_size=4 but byte enables 1100 give 2 (addr 0000100a)"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 25,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      25
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=32 T2 tr_size=4 but byte enables 0011 give 2 (addr 00001000)",
+    "SPECFAIL dstore cycle=33 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001006)",
+    "SPECFAIL dstore cycle=44 T2 tr_size=4 but byte enables 1100 give 2 (addr 0000100a)"
+   ]
+  },
+  {
+   "program": "store_a",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=292fadb7 memhash=672cd675"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 25,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      25
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      25
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=36 T2 tr_size=4 but byte enables 0011 give 2 (addr 00001000)",
+    "SPECFAIL dstore cycle=37 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001006)",
+    "SPECFAIL dstore cycle=60 T2 tr_size=4 but byte enables 1100 give 2 (addr 0000100a)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l1",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 16,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      16
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=59 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001001)",
+    "SPECFAIL dstore cycle=63 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001002)",
+    "SPECFAIL dstore cycle=66 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001009)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l3",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 16,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      16
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=93 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001001)",
+    "SPECFAIL dstore cycle=99 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001002)",
+    "SPECFAIL dstore cycle=104 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001009)"
+   ]
+  },
+  {
+   "program": "store_b",
+   "cfg": "c1l5r",
+   "extra": {
+    "DETECTOR": 2,
+    "WG_WINDOW": 500,
+    "WG_THRESHOLD": 6
+   },
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=034ce447 memhash=ba9a55c5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 16,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.g_ds.f"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      16
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      16
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=137 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001001)",
+    "SPECFAIL dstore cycle=142 T2 tr_size=4 but byte enables 1100 give 2 (addr 00001002)",
+    "SPECFAIL dstore cycle=147 T2 tr_size=4 but byte enables 0010 give 1 (addr 00001009)"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.ds_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=17 T2 load reported tr_size=1, documented 4",
+    "SPECFAIL dstore cycle=18 T2 load reported tr_size=1, documented 4"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.ds_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=23 T2 load reported tr_size=1, documented 4",
+    "SPECFAIL dstore cycle=24 T2 load reported tr_size=1, documented 4"
+   ]
+  },
+  {
+   "program": "halt_after_loads",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=96063c84 memhash=dfde6ac5"
+   ],
+   "summary_equal": false,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 9,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size",
+    "tb_spec.ds_fails"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": [
+    "SPECFAIL dstore cycle=30 T2 load reported tr_size=1, documented 4",
+    "SPECFAIL dstore cycle=31 T2 load reported tr_size=1, documented 4"
+   ]
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l1",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 5,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l3",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 5,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  },
+  {
+   "program": "halt_window",
+   "cfg": "c1l5r",
+   "extra": {},
+   "arch_equal": true,
+   "arch_baseline": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "arch_mutant": [
+    "ARCH reghash=82b5adf8 memhash=dfde6ac5"
+   ],
+   "summary_equal": true,
+   "baseline_specfail": 0,
+   "activated": true,
+   "first_activation_ps": 5000,
+   "activation_signals": [
+    "tb_spec.dut.g_dcache.u_caches.u_dcache.tr_size"
+   ],
+   "activation_cycles_proxy": 1,
+   "propagated_outside_module": 5,
+   "propagated_examples": [
+    "tb_spec.dut.g_dcache.u_caches.dc_tr_size",
+    "tb_spec.dc_tr_size",
+    "tb_spec.dut.g_dcache.u_caches.tr_size_w",
+    "tb_spec.dut.dc_tr_size",
+    "tb_spec.g_ds.dchk.tr_size"
+   ],
+   "observed": {
+    "TRACE": {
+     "tb_spec.dut.g_dcache.u_caches.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.g_dcache.u_caches.tr_size_w": [
+      5000,
+      1
+     ],
+     "tb_spec.dut.dc_tr_size": [
+      5000,
+      1
+     ],
+     "tb_spec.g_ds.dchk.tr_size": [
+      5000,
+      1
+     ]
+    }
+   },
+   "diff_vs_done_qualifier": {},
+   "mutant_specfail": []
+  }
+ ],
+ "waveforms": [
+  "F_dcache_L184_NEG_if_baseline_store_a_c1l1.vcd.gz",
+  "F_dcache_L184_NEG_if_mutant_store_a_c1l1.vcd.gz"
+ ],
+ "consumers": {
+  "dc_tr_size": [
+   "analysis/eval_matrix.py",
+   "flow/generated/rv32_top_pipelined.sv",
+   "flow/run_flow.py",
+   "rtl/cache_system.sv",
+   "rtl/rv32_top_pipelined.sv",
+   "tb/tb_wear.sv"
+  ],
+  "tr_size": [
+   "analysis/eval_matrix.py",
+   "rtl/cache_system.sv",
+   "rtl/dcache.sv",
+   "tb/tb_dcache.sv",
+   "tb/tb_wear.sv",
+   "tb/wear_monitor.sv"
+  ],
+  "tr_size_w": [
+   "rtl/cache_system.sv"
+  ]
+ },
+ "summary": {
+  "activated_runs": 12,
+  "runs": 12,
+  "propagated_runs": 12,
+  "observed_runs": 12,
+  "new_checker_fail_runs": 9,
+  "baseline_specfail": 0
+ }
+}

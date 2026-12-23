@@ -1,3 +1,4 @@
+import os, sys
 def r_type(funct7, rs2, rs1, funct3, rd, opcode=0b0110011):
     return (funct7<<25)|(rs2<<20)|(rs1<<15)|(funct3<<12)|(rd<<7)|opcode
 
@@ -72,7 +73,7 @@ prog = [
     addi(0, 0, 0),          # 26 drain
 ]
 
-with open('/home/kritin/Scratch/personal/sv_practice/PROJECTS/RV32I/Multi_cycle/program.hex', 'w') as f:
+with open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'program.hex'), 'w') as f:
     for w in prog:
         f.write(f"{w & 0xFFFFFFFF:08x}\n")
 

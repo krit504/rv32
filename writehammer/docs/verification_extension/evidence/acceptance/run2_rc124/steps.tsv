@@ -1,0 +1,10 @@
+locks	0	1s
+locks-selftest	0	5s
+lint	0	0s
+spec_checks	0	20s
+classifier	0	8s
+invariant	0	758s
+test	124	9000s
+audit	0	2s
+test-guard	0	1895s
+demo-all	0	11s

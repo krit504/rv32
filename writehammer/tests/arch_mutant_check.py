@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mutants"))
 from paths import ROOT, RTL
+import mutation_verdict as V
 from subword_mutants import MUTANTS
 
 CASES = [("S1_lb_zero_extends", "lb-align-01", False), ("S1_lb_zero_extends", "lbu-align-01", True),
@@ -28,14 +29,14 @@ for mid, test, expect_pass in CASES:
     assert s.count(m[2]) == 1, f"{mid}: patch text not found exactly once"
     open(p, "w").write(s.replace(m[2], m[3]))
     env = dict(os.environ, RTL_DIR=os.path.join(base, "rtl"), WORK_ROOT=os.path.join(base, "work"), JOBS="1")
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "arch_test.py"), test], env=env,
-                       cwd=ROOT, capture_output=True, text=True)
-    passed = r.returncode == 0
-    good = passed == expect_pass
+    # CHG-023: a bad core must fail with a CONFIRMED_FAIL (designed exit status, summary and FAIL line), not merely a
+    # nonzero exit (a compile error or crash used to satisfy this check); the control must PASS with its summary.
+    res = V.run_child([sys.executable, os.path.join(ROOT, "tests", "arch_test.py"), test], env, ROOT, 1800)
+    outcome, ev = V.classify_child(res, V.arch_contract(test))
+    good = outcome == (V.PASS if expect_pass else V.CONFIRMED_FAIL)
     ok &= good
-    print(f"{'ok  ' if good else 'BAD '} {mid:28s} {test:14s} {'passed' if passed else 'failed'} "
-          f"(expected {'pass' if expect_pass else 'fail'})")
+    print(f"{'ok  ' if good else 'BAD '} {mid:28s} {test:14s} {outcome} (expected {'PASS' if expect_pass else 'CONFIRMED_FAIL'})")
     if not good:
-        print((r.stdout + r.stderr)[-400:])
+        print((res["stdout"] + res["stderr"])[-400:])
 print("[arch_mutant_check] " + ("OK" if ok else "FAIL"))
 sys.exit(0 if ok else 1)

@@ -1,0 +1,390 @@
+{
+ "dev": [
+  [
+   "F_hazard_unit_L56_LOG_or_and",
+   "CONFIRMED_FAILURE",
+   "random",
+   56,
+   "assign lwStall   = ((Rs1D == RdE) || (Rs",
+   "assign lwStall   = ((Rs1D == RdE) && (Rs"
+  ],
+  [
+   "F_icache_L89_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   89,
+   "if (~hit) begin",
+   "if (!(~hit)) begin"
+  ],
+  [
+   "F_mem_model_L80_LOG_and_or",
+   "HOST_TIMEOUT",
+   "",
+   80,
+   "assign d_done = done_now && sel_d;",
+   "assign d_done = done_now || sel_d;"
+  ],
+  [
+   "F_hazard_unit_L56_REL_ne_eq",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   56,
+   "assign lwStall   = ((Rs1D == RdE) || (Rs",
+   "assign lwStall   = ((Rs1D == RdE) || (Rs"
+  ],
+  [
+   "F_icache_L98_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   98,
+   "if (mem_done) begin",
+   "if (!(mem_done)) begin"
+  ],
+  [
+   "F_mem_model_L83_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   83,
+   "wire take_d = (state == IDLE) && d_valid",
+   "wire take_d = (state == IDLE) || d_valid"
+  ],
+  [
+   "F_hazard_unit_L61_LOG_or_and",
+   "CONFIRMED_FAILURE",
+   "hazard_nofwd",
+   61,
+   "assign depStall  = ((RegWriteE && (RdE !",
+   "assign depStall  = ((RegWriteE && (RdE !"
+  ],
+  [
+   "F_icache_L93_INC_1_2",
+   "SURVIVOR",
+   "",
+   93,
+   "cnt_miss <= cnt_miss + 1;",
+   "cnt_miss <= cnt_miss + 2;"
+  ],
+  [
+   "F_mem_model_L94_LOG_and_or",
+   "SURVIVOR",
+   "",
+   94,
+   "assign d_rdata = (d_done && !we_q) ? lin",
+   "assign d_rdata = (d_done || !we_q) ? lin"
+  ],
+  [
+   "F_hazard_unit_L41_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   41,
+   "((Rs1E == RdW) && RegWriteW && (RdW != 5",
+   "((Rs1E == RdW) || RegWriteW && (RdW != 5"
+  ],
+  [
+   "F_icache_L73_CONST_0_1",
+   "SURVIVOR",
+   "",
+   73,
+   "mem_addr  = {miss_tag, miss_index, {OFFS",
+   "mem_addr  = {miss_tag, miss_index, {OFFS"
+  ],
+  [
+   "F_mem_model_L79_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   79,
+   "assign i_done = done_now && !sel_d;",
+   "assign i_done = done_now || !sel_d;"
+  ]
+ ],
+ "eval": [
+  [
+   "F_alu_decoder_L68_NEG_if",
+   "CONFIRMED_FAILURE",
+   "random",
+   68,
+   "else if (funct3 == 3'b111) begin",
+   "else if (!(funct3 == 3'b111)) begin"
+  ],
+  [
+   "F_main_decoder_L94_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   94,
+   "else if (op == 7'b0110111) begin",
+   "else if (!(op == 7'b0110111)) begin"
+  ],
+  [
+   "F_d_e_reg_L43_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   43,
+   "if (!rst_n) begin",
+   "if (!(!rst_n)) begin"
+  ],
+  [
+   "F_regfile_L19_REL_ne_eq",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   19,
+   "else if(WE3 && A3 != 5'd0) begin",
+   "else if(WE3 && A3 == 5'd0) begin"
+  ],
+  [
+   "F_dcache_L232_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   232,
+   "end else if (we && !hit) begin",
+   "end else if (we || !hit) begin"
+  ],
+  [
+   "F_alu_decoder_L51_NEG_if",
+   "CONFIRMED_FAILURE",
+   "random",
+   51,
+   "else if (funct3 == 3'b011) begin",
+   "else if (!(funct3 == 3'b011)) begin"
+  ],
+  [
+   "F_main_decoder_L120_CONST_0_1",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   120,
+   "MemWrite  = 1'b0;",
+   "MemWrite  = 1'b1;"
+  ],
+  [
+   "F_d_e_reg_L49_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   49,
+   "else if (StallE) begin",
+   "else if (!(StallE)) begin"
+  ],
+  [
+   "F_regfile_L19_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "random",
+   19,
+   "else if(WE3 && A3 != 5'd0) begin",
+   "else if(WE3 || A3 != 5'd0) begin"
+  ],
+  [
+   "F_dcache_L160_CONST_1_0",
+   "CONFIRMED_FAILURE",
+   "dcache_quick",
+   160,
+   "mem_wdata = data[index]; mem_be = {LINE_",
+   "mem_wdata = data[index]; mem_be = {LINE_"
+  ],
+  [
+   "F_alu_decoder_L48_NEG_if",
+   "CONFIRMED_FAILURE",
+   "random",
+   48,
+   "else if (funct3 == 3'b010) begin",
+   "else if (!(funct3 == 3'b010)) begin"
+  ],
+  [
+   "F_main_decoder_L61_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   61,
+   "else if (op == 7'b0010011) begin",
+   "else if (!(op == 7'b0010011)) begin"
+  ],
+  [
+   "F_d_e_reg_L52_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   52,
+   "else if (FlushE) begin",
+   "else if (!(FlushE)) begin"
+  ],
+  [
+   "F_dcache_L195_LOG_or_and",
+   "CONFIRMED_FAILURE",
+   "dcache_quick",
+   195,
+   "assign aw_valid = store_hit_write || fil",
+   "assign aw_valid = store_hit_write && fil"
+  ],
+  [
+   "F_alu_decoder_L38_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   38,
+   "if ({op5, funct7_5} != 2'b11) begin",
+   "if (!({op5, funct7_5} != 2'b11)) begin"
+  ],
+  [
+   "F_main_decoder_L83_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   83,
+   "else if (op == 7'b1100111) begin",
+   "else if (!(op == 7'b1100111)) begin"
+  ],
+  [
+   "F_dcache_L212_NEG_if",
+   "CONFIRMED_FAILURE",
+   "dcache_quick",
+   212,
+   "if (we && bypass)        cnt_bypass <= c",
+   "if (!(we && bypass))        cnt_bypass <"
+  ],
+  [
+   "F_alu_decoder_L51_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "random",
+   51,
+   "else if (funct3 == 3'b011) begin",
+   "else if (funct3 != 3'b011) begin"
+  ],
+  [
+   "F_main_decoder_L28_NEG_if",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   28,
+   "else if (op == 7'b0100011) begin",
+   "else if (!(op == 7'b0100011)) begin"
+  ],
+  [
+   "F_dcache_L238_CONST_1_0",
+   "CONFIRMED_FAILURE",
+   "dcache_quick",
+   238,
+   "dirty[index] <= 1'b1;",
+   "dirty[index] <= 1'b0;"
+  ],
+  [
+   "F_alu_decoder_L38_REL_ne_eq",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   38,
+   "if ({op5, funct7_5} != 2'b11) begin",
+   "if ({op5, funct7_5} == 2'b11) begin"
+  ],
+  [
+   "F_main_decoder_L72_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   72,
+   "else if (op == 7'b1101111) begin",
+   "else if (op != 7'b1101111) begin"
+  ],
+  [
+   "F_dcache_L254_CONST_1_0",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   254,
+   "valid[index] <= 1'b1; dirty[index] <= 1'",
+   "valid[index] <= 1'b0; dirty[index] <= 1'"
+  ],
+  [
+   "F_alu_decoder_L68_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "random",
+   68,
+   "else if (funct3 == 3'b111) begin",
+   "else if (funct3 != 3'b111) begin"
+  ],
+  [
+   "F_main_decoder_L114_CONST_1_0",
+   "CONFIRMED_FAILURE",
+   "nohazard_c0",
+   114,
+   "ALUSrcA   = 1'b1;",
+   "ALUSrcA   = 1'b0;"
+  ],
+  [
+   "F_dcache_L184_NEG_if",
+   "SURVIVOR",
+   "",
+   184,
+   "if (!we)                       tr_size =",
+   "if (!(!we))                       tr_siz"
+  ],
+  [
+   "F_alu_decoder_L48_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "random",
+   48,
+   "else if (funct3 == 3'b010) begin",
+   "else if (funct3 != 3'b010) begin"
+  ],
+  [
+   "F_main_decoder_L83_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   83,
+   "else if (op == 7'b1100111) begin",
+   "else if (op != 7'b1100111) begin"
+  ],
+  [
+   "F_dcache_L210_INC_1_2",
+   "CONFIRMED_FAILURE",
+   "dcache_quick",
+   210,
+   "cnt_access <= cnt_access + 1;",
+   "cnt_access <= cnt_access + 2;"
+  ],
+  [
+   "F_alu_decoder_L58_NEG_if",
+   "CONFIRMED_FAILURE",
+   "random",
+   58,
+   "if (funct7_5) begin",
+   "if (!(funct7_5)) begin"
+  ],
+  [
+   "F_main_decoder_L94_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   94,
+   "else if (op == 7'b0110111) begin",
+   "else if (op != 7'b0110111) begin"
+  ],
+  [
+   "F_dcache_L159_CONST_1_0",
+   "TIMEOUT_ONLY",
+   "",
+   159,
+   "mem_valid = 1'b1; mem_we = 1'b1; mem_add",
+   "mem_valid = 1'b0; mem_we = 1'b1; mem_add"
+  ],
+  [
+   "F_main_decoder_L105_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "nohazard_c0",
+   105,
+   "else if (op == 7'b0010111) begin",
+   "else if (op != 7'b0010111) begin"
+  ],
+  [
+   "F_dcache_L131_LOG_or_and",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   131,
+   "assign req = re || we;",
+   "assign req = re && we;"
+  ],
+  [
+   "F_main_decoder_L28_REL_eq_ne",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   28,
+   "else if (op == 7'b0100011) begin",
+   "else if (op != 7'b0100011) begin"
+  ],
+  [
+   "F_dcache_L124_LOG_and_or",
+   "CONFIRMED_FAILURE",
+   "cache_integration",
+   124,
+   "assign hit   = valid[index] && (tags[ind",
+   "assign hit   = valid[index] || (tags[ind"
+  ]
+ ]
+}
